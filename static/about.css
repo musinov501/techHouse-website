@@ -1,0 +1,222 @@
+/* About Page Specific Styles */
+body {
+    background-color: #fff;
+}
+
+.about-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Hero Section */
+.about-hero {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 80px;
+}
+
+.about-title {
+    font-size: 48px;
+    color: #4C8787;
+    /* Matching teal from design */
+    font-family: serif;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.about-subtitle {
+    font-size: 18px;
+    color: #D4AF37;
+    /* Gold/Dark Yellow */
+    font-weight: 700;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.about-desc p {
+    font-size: 16px;
+    color: #666;
+    line-height: 1.6;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* Who We Are Section */
+.who-we-are {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    margin-bottom: 100px;
+}
+
+.who-img-box {
+    flex: 1;
+}
+
+.who-img-box img {
+    width: 100%;
+    border-radius: 30px;
+    /* Large rounded corners */
+    /* Add a subtle shadow or specific shape if needed, plain rounded rect for now */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    height: 400px;
+    object-fit: cover;
+}
+
+.who-text-box {
+    flex: 1;
+}
+
+.who-text-box h2 {
+    font-size: 36px;
+    color: #4C8787;
+    font-family: serif;
+    margin-bottom: 20px;
+}
+
+.who-text-box p {
+    font-size: 16px;
+    color: #666;
+    line-height: 1.8;
+}
+
+/* Values Section */
+.values-section {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 80px;
+    flex-wrap: wrap;
+}
+
+.value-card {
+    background: #fff;
+    border: 2px solid #4C8787;
+    border-radius: 20px;
+    padding: 30px 20px;
+    width: 200px;
+    text-align: center;
+    box-shadow: 6px 6px 0 #4C8787;
+    /* Offset shadow matching the design */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    transition: transform 0.3s;
+}
+
+.value-card:hover {
+    transform: translateY(-5px);
+}
+
+.value-icon {
+    font-size: 32px;
+    color: #F9D370;
+    /* Yellow Icon */
+    margin-bottom: 5px;
+}
+
+.value-card h3 {
+    font-size: 16px;
+    color: #555;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* Section Divider */
+.section-divider {
+    border: none;
+    height: 1px;
+    background: #ddd;
+    margin: 0 auto 80px;
+    max-width: 1000px;
+}
+
+/* CTA Section */
+.about-cta {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.about-cta h2 {
+    font-size: 36px;
+    color: #4C8787;
+    font-family: serif;
+    margin-bottom: 15px;
+}
+
+.about-cta p {
+    font-size: 16px;
+    color: #777;
+    margin-bottom: 40px;
+}
+
+.cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.btn-shop {
+    background-color: #F9D370;
+    color: #4C8787;
+    font-weight: 700;
+    font-size: 16px;
+    padding: 12px 40px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: opacity 0.3s;
+}
+
+.btn-shop:hover {
+    opacity: 0.9;
+}
+
+.btn-contact {
+    background-color: transparent;
+    color: #555;
+    font-weight: 700;
+    font-size: 16px;
+    padding: 12px 40px;
+    border: 1px solid #ddd;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-contact:hover {
+    border-color: #4C8787;
+    color: #4C8787;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .who-we-are {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .who-text-box h2 {
+        margin-top: 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    .values-section {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .value-card {
+        width: 100%;
+        max-width: 280px;
+    }
+
+    .about-title {
+        font-size: 36px;
+    }
+}

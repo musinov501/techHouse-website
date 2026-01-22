@@ -1,0 +1,81 @@
+/* Liked Items Page Styles */
+
+/* Reuse global container styles */
+.liked-page-container {
+    padding-top: 50px;
+    padding-bottom: 100px;
+}
+
+.liked-title {
+    font-size: 32px;
+    font-family: serif;
+    margin-bottom: 40px;
+    font-weight: 700;
+    color: #333;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.liked-count {
+    font-size: 16px;
+    color: #888;
+    font-weight: 600;
+    font-family: sans-serif;
+    background: #f0f0f0;
+    padding: 5px 12px;
+    border-radius: 20px;
+}
+
+/* Grid Layout */
+.liked-products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+}
+
+/* Empty State */
+.liked-empty-state {
+    text-align: center;
+    padding: 100px 20px;
+    background: #f9f9f9;
+    border-radius: 12px;
+    display: none;
+    /* Hidden by default, useful for JS logic later */
+}
+
+.liked-empty-state i {
+    font-size: 60px;
+    color: #ddd;
+    margin-bottom: 20px;
+}
+
+.liked-empty-state h3 {
+    font-size: 24px;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.liked-empty-state p {
+    color: #777;
+    margin-bottom: 30px;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .liked-products-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .liked-products-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .liked-products-grid {
+        grid-template-columns: 1fr;
+    }
+}

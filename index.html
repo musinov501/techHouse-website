@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>TechHouse</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+  <div class="top-bar">
+    <div>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path
+          d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 3 5.18A2 2 0 0 1 5 3h3a2 2 0 0 1 2 1.72c.12.81.32 1.6.6 2.35a2 2 0 0 1-.45 2.11L9.09 10.91a16 16 0 0 0 6 6l1.73-1.06a2 2 0 0 1 2.11-.45c.75.28 1.54.48 2.35.6a2 2 0 0 1 1.72 2.02z" />
+      </svg>
+      <span>+998901234567</span>
+    </div>
+    <div><img width="12" src="https://img.icons8.com/ios-filled/50/FFFFFF/marker.png" alt="marker" />Tashkent</div>
+    <div>
+      <span><i class="fa-solid fa-store"></i> Shops</span>
+      <select class="lang-select">
+        <option>EN</option>
+        <option>RU</option>
+        <option>UZ</option>
+      </select>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <div class="logo">
+      <img src="images/logonav.png" alt="TechHouse" style="height: 50px; object-fit: contain;">
+    </div>
+    <nav class="nav-links">
+      <a href="#" class="active">Home</a><a href="templates/filter.html">Discover</a><a
+        href="templates/about.html">About Us</a><a href="templates/locations.html">Locations</a><a
+        href="templates/contact.html">Contact</a>
+    </nav>
+    <div class="nav-icons">
+      <a href="templates/compare.html" class="icon-box" style="text-decoration: none;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="20" x2="18" y2="10"></line>
+          <line x1="12" y1="20" x2="12" y2="4"></line>
+          <line x1="6" y1="20" x2="6" y2="14"></line>
+        </svg>
+      </a>
+      <a href="templates/liked.html" class="icon-box" style="text-decoration: none;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+          <path
+            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+          </path>
+        </svg>
+      </a>
+      <a href="templates/cart.html" class="icon-box" style="text-decoration: none;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 20a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"></path>
+          <path d="M20 20a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"></path>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+      </a>
+      <a href="templates/profile.html" class="icon-box" style="text-decoration: none;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="hero">
+      <div class="hero-main">
+        <div class="carousel-img-wrap">
+          <img class="carousel-img" src="images/appliances.png" alt="Appliances">
+          <button class="car-arrow left">←</button>
+          <button class="car-arrow right">→</button>
+        </div>
+        <div class="hero-text">
+          <p class="hero-kicker"><span style="color: black;">WINTER IS COMING</span></p>
+          <h1 class="hero-title">SALE 50% OFF</h1>
+          <p class="hero-subtitle">MODERN APPLIANCES</p>
+          <button class="hero-btn">VIEW MORE</button>
+        </div>
+      </div>
+      <div class="hero-side">
+
+        <!-- top left badge -->
+        <div class="side-badge">40%<br>OFF</div>
+
+        <!-- top right rating -->
+        <div class="side-rating">
+          <span class="stars">★★★★★</span>
+          <span class="score">5.0</span>
+        </div>
+
+        <!-- arrows -->
+        <button class="side-arrow left" aria-label="Previous">‹</button>
+        <button class="side-arrow right" aria-label="Next">›</button>
+
+        <!-- product image -->
+        <div class="side-img-wrap">
+          <img src="images/tv.png" alt="Smart TV" class="side-img">
+          <!-- or if your file name is different, change it -->
+        </div>
+
+        <!-- text -->
+        <div class="side-content">
+          <h3>Smart TV</h3>
+          <h4>Samsung</h4>
+          <p>Diagonal ‘43’ | Smart OLED</p>
+        </div>
+
+        <!-- dots -->
+        <div class="side-dots" style="margin-top: 7px;">
+          <span></span><span></span><span class="active"></span><span></span><span></span>
+        </div>
+
+        <!-- bottom button -->
+        <button class="side-btn" style="margin-top: 2px;">BUY NOW</button>
+
+      </div>
+
+    </div>
+
+    <div class="catalog-bar">
+      <button class="catalog-btn">☰ Catalog</button>
+      <input type="text" placeholder="Search products...">
+    </div>
+
+    <div class="product-section">
+
+      <div class="products-grid-5">
+        <!-- Product 1 -->
+        <div class="product-card minimal">
+          <span class="discount-badge">-20%</span>
+          <span class="heart-icon">♡</span>
+          <a href="templates/product.html" style="text-decoration: none; color: inherit;">
+            <img src="images/fridge.png"
+              onerror="this.src='https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=600&q=80'" alt="Fridge">
+            <p class="category">REFRIGERATORS</p>
+            <h4>Samsung Silver Refrigerator RB37</h4>
+          </a>
+          <div class="feature-tags">
+            <span>INSTALMENT</span><span>FREE WARRANTY</span>
+          </div>
+          <div class="rating"><span>★★★★★</span> 5.0</div>
+          <div class="price-row">
+            <span class="current-price">$899</span>
+            <span class="old-price">$1050</span>
+          </div>
+          <button class="add-to-cart-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            Add to Cart
+          </button>
+        </div>
+        <!-- Product 2 -->
+        <div class="product-card minimal">
+          <span class="discount-badge">-15%</span>
+          <span class="heart-icon">♡</span>
+          <a href="templates/product.html" style="text-decoration: none; color: inherit;">
+            <img src="images/lg.png" alt="Washer">
+            <p class="category">LAUNDRY</p>
+            <h4>LG Front Load Washer 8.5kg</h4>
+          </a>
+          <div class="feature-tags">
+            <span>INSTALMENT</span><span>FREE WARRANTY</span>
+          </div>
+          <div class="rating"><span>★★★★★</span> 4.9</div>
+          <div class="price-row">
+            <span class="current-price">$749</span>
+            <span class="old-price">$880</span>
+          </div>
+          <button class="add-to-cart-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            Add to Cart
+          </button>
+        </div>
+        <!-- Product 3 -->
+        <div class="product-card minimal">
+          <span class="discount-badge">-25%</span>
+          <span class="heart-icon">♡</span>
+          <a href="templates/product.html" style="text-decoration: none; color: inherit;">
+            <img src="images/appliances.png" alt="Dishwasher"> <!-- placeholder image -->
+            <p class="category">DISHWASHERS</p>
+            <h4>Bosch Silent Dishwasher</h4>
+          </a>
+          <div class="feature-tags">
+            <span>INSTALMENT</span><span>FREE WARRANTY</span>
+          </div>
+          <div class="rating"><span>★★★★★</span> 4.8</div>
+          <div class="price-row">
+            <span class="current-price">$1,199</span>
+            <span class="old-price">$1,599</span>
+          </div>
+          <button class="add-to-cart-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            Add to Cart
+          </button>
+        </div>
+        <!-- Product 4 -->
+        <div class="product-card minimal">
+          <span class="discount-badge">-30%</span>
+          <span class="heart-icon">♡</span>
+          <a href="templates/product.html" style="text-decoration: none; color: inherit;">
+            <img src="images/microwave.png" alt="Oven">
+            <p class="category">OVENS</p>
+            <h4>Samsung Smart Oven 60L</h4>
+          </a>
+          <div class="feature-tags">
+            <span>INSTALMENT</span><span>FREE WARRANTY</span>
+          </div>
+          <div class="rating"><span>★★★★★</span> 4.7</div>
+          <div class="price-row">
+            <span class="current-price">$649</span>
+            <span class="old-price">$899</span>
+          </div>
+          <button class="add-to-cart-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            Add to Cart
+          </button>
+        </div>
+        <!-- Product 5 -->
+        <div class="product-card minimal">
+          <span class="discount-badge">-10%</span>
+          <span class="heart-icon">♡</span>
+          <a href="templates/product.html" style="text-decoration: none; color: inherit;">
+            <img src="images/microwave.png" alt="Microwave">
+            <p class="category">MICROWAVES</p>
+            <h4>Panasonic Inverter Microwave</h4>
+          </a>
+          <div class="feature-tags">
+            <span>INSTALMENT</span><span>FREE WARRANTY</span>
+          </div>
+          <div class="rating"><span>★★★★★</span> 4.6</div>
+          <div class="price-row">
+            <span class="current-price">$299</span>
+            <span class="old-price">$330</span>
+          </div>
+          <button class="add-to-cart-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BEST SELLERS SECTION -->
+    <div class="product-section">
+      <div class="products-grid-5">
+        <!-- Product 1 -->
+        <div class="product-card minimal">
+          <span class="discount-badge">-20%</span>
+          <span class="heart-icon">♡</span>
+          <img src="images/fridge.png"
+            onerror="this.src='https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=600&q=80'" alt="Fridge">
+          <p class="category">REFRIGERATORS</p>
+          <h4>Samsung Silver Refrigerator RB37</h4>
+          <div class="feature-tags">
+            <span>INSTALMENT</span><span>FREE WARRANTY</span>
+          </div>
+          <div class="rating"><span>★★★★★</span> 5.0</div>
+          <div class="price-row">
+            <span class="current-price">$899</span>
+            <span class="old-price">$1050</span>
+          </div>
+          <button class="add-to-cart-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            Add to Cart
+          </button>
+        </div>
+        <!-- Product 2 -->
+        <div class="product-card minimal">
+          <span class="discount-badge">-15%</span>
+          <span class="heart-icon">♡</span>
+          <img src="images/lg.png" alt="Washer">
+          <p class="category">LAUNDRY</p>
+          <h4>LG Front Load Washer 8.5kg</h4>
+          <div class="feature-tags">
+            <span>INSTALMENT</span><span>FREE WARRANTY</span>
+          </div>
+          <div class="rating"><span>★★★★★</span> 4.9</div>
+          <div class="price-row">
+            <span class="current-price">$749</span>
+            <span class="old-price">$880</span>
+          </div>
+          <button class="add-to-cart-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            Add to Cart
+          </button>
+        </div>
+        <!-- Product 3 -->
+        <div class="product-card minimal">
+          <span class="discount-badge">-25%</span>
+          <span class="heart-icon">♡</span>
+          <img src="images/appliances.png" alt="Dishwasher">
+          <p class="category">DISHWASHERS</p>
+          <h4>Bosch Silent Dishwasher</h4>
+          <div class="feature-tags">
+            <span>INSTALMENT</span><span>FREE WARRANTY</span>
+          </div>
+          <div class="rating"><span>★★★★★</span> 4.8</div>
+          <div class="price-row">
+            <span class="current-price">$1,199</span>
+            <span class="old-price">$1,599</span>
+          </div>
+          <button class="add-to-cart-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            Add to Cart
+          </button>
+        </div>
+        <!-- Product 4 -->
+        <div class="product-card minimal">
+          <span class="discount-badge">-30%</span>
+          <span class="heart-icon">♡</span>
+          <img src="images/microwave.png" alt="Oven">
+          <p class="category">OVENS</p>
+          <h4>Samsung Smart Oven 60L</h4>
+          <div class="feature-tags">
+            <span>INSTALMENT</span><span>FREE WARRANTY</span>
+          </div>
+          <div class="rating"><span>★★★★★</span> 4.7</div>
+          <div class="price-row">
+            <span class="current-price">$649</span>
+            <span class="old-price">$899</span>
+          </div>
+          <button class="add-to-cart-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            Add to Cart
+          </button>
+        </div>
+        <!-- Product 5 -->
+        <div class="product-card minimal">
+          <span class="discount-badge">-10%</span>
+          <span class="heart-icon">♡</span>
+          <img src="images/microwave.png" alt="Microwave">
+          <p class="category">MICROWAVES</p>
+          <h4>Panasonic Inverter Microwave</h4>
+          <div class="feature-tags">
+            <span>INSTALMENT</span><span>FREE WARRANTY</span>
+          </div>
+          <div class="rating"><span>★★★★★</span> 4.6</div>
+          <div class="price-row">
+            <span class="current-price">$299</span>
+            <span class="old-price">$330</span>
+          </div>
+          <button class="add-to-cart-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="brands-section">
+      <h2 class="section-title">POPULAR BRANDS</h2>
+
+      <div class="brands-container">
+        <button class="brand-arrow prev">←</button>
+
+        <div class="brands-slider">
+          <div class="brand-card">
+            <img src="images/samsung.png" alt="Samsung">
+          </div>
+          <div class="brand-card">
+            <img src="images/artel.png" alt="Artel">
+          </div>
+          <div class="brand-card">
+            <img src="images/huawei.png" alt="Huawei">
+          </div>
+          <div class="brand-card">
+            <img src="images/haier.png" alt="Haier">
+          </div>
+          <div class="brand-card">
+            <img src="images/lg-logo.png" alt="LG">
+          </div>
+          <div class="brand-card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/ae/Xiaomi_logo_%282021-%29.svg" alt="Xiaomi">
+          </div>
+          <div class="brand-card">
+            <img src="images/panasonic.png" alt="Panasonic">
+          </div>
+        </div>
+
+        <button class="brand-arrow next">→</button>
+      </div>
+
+      <div class="brands-progress">
+        <div class="progress-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pricing-section">
+    <h2 class="section-title">MEMBERSHIP PRICING</h2>
+    <div class="pricing-grid">
+      <!-- Bronze -->
+      <div class="pricing-card">
+        <div class="pricing-header">5% discount/month</div>
+        <div class="pricing-body">
+          <h3>Bronze</h3>
+          <div class="price-box">
+            <span class="currency">$5</span>
+            <span class="period">USD<br>/month</span>
+          </div>
+          <ul class="features-list">
+            <li>Basic reward points with eligibility for select discounts</li>
+            <li>Core loyalty benefits, including access to special discounts</li>
+          </ul>
+          <button>JOIN NOW</button>
+        </div>
+      </div>
+      <!-- Silver -->
+      <div class="pricing-card">
+        <div class="pricing-header">10% discount/month</div>
+        <div class="pricing-body">
+          <h3>Silver</h3>
+          <div class="price-box">
+            <span class="currency">$10</span>
+            <span class="period">USD<br>/month</span>
+          </div>
+          <ul class="features-list">
+            <li>Basic reward points with eligibility for select discounts</li>
+            <li>Core loyalty benefits, including access to special discounts</li>
+            <li>Increased loyalty points</li>
+            <li>Priority customer support</li>
+          </ul>
+          <button>JOIN NOW</button>
+        </div>
+      </div>
+      <!-- Gold -->
+      <div class="pricing-card">
+        <div class="pricing-header">15% discount/month</div>
+        <div class="pricing-body">
+          <h3>Gold</h3>
+          <div class="price-box">
+            <span class="currency">$15</span>
+            <span class="period">USD<br>/month</span>
+          </div>
+          <ul class="features-list">
+            <li>Increased loyalty points</li>
+            <li>Priority customer support</li>
+            <li>Monthly exclusive offers</li>
+            <li>Higher loyalty rewards</li>
+            <li>Free delivery</li>
+          </ul>
+          <button>JOIN NOW</button>
+        </div>
+      </div>
+      <!-- Business -->
+      <div class="pricing-card">
+        <div class="pricing-header">25% discount/month</div>
+        <div class="pricing-body">
+          <h3>Business</h3>
+          <div class="price-box">
+            <span class="currency">$25</span>
+            <span class="period">USD<br>/month</span>
+          </div>
+          <ul class="features-list">
+            <li>Early access to new products</li>
+            <li>Bulk purchasing options</li>
+            <li>Custom pricing for organisations</li>
+            <li>Free delivery</li>
+            <li>Highest loyalty rewards</li>
+            <li>Monthly exclusive offers</li>
+          </ul>
+          <button>JOIN NOW</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <!-- HOT DEALS SECTION -->
+  <div class="product-section">
+    <h2 class="section-title">HOT DEALS</h2>
+    <div class="products-grid-5">
+      <!-- Product 1 -->
+      <div class="product-card minimal">
+        <span class="discount-badge">-20%</span>
+        <span class="heart-icon">♡</span>
+        <img src="images/fridge.png"
+          onerror="this.src='https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=600&q=80'" alt="Fridge">
+        <p class="category">REFRIGERATORS</p>
+        <h4>Samsung Silver Refrigerator RB37</h4>
+        <div class="feature-tags">
+          <span>INSTALMENT</span><span>FREE WARRANTY</span>
+        </div>
+        <div class="rating"><span>★★★★★</span> 5.0</div>
+        <div class="price-row">
+          <span class="current-price">$899</span>
+          <span class="old-price">$1050</span>
+        </div>
+        <button class="add-to-cart-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          Add to Cart
+        </button>
+      </div>
+      <!-- Product 2 -->
+      <div class="product-card minimal">
+        <span class="discount-badge">-15%</span>
+        <span class="heart-icon">♡</span>
+        <img src="images/lg.png" alt="Washer">
+        <p class="category">LAUNDRY</p>
+        <h4>LG Front Load Washer 8.5kg</h4>
+        <div class="feature-tags">
+          <span>INSTALMENT</span><span>FREE WARRANTY</span>
+        </div>
+        <div class="rating"><span>★★★★★</span> 4.9</div>
+        <div class="price-row">
+          <span class="current-price">$749</span>
+          <span class="old-price">$880</span>
+        </div>
+        <button class="add-to-cart-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          Add to Cart
+        </button>
+      </div>
+      <!-- Product 3 -->
+      <div class="product-card minimal">
+        <span class="discount-badge">-25%</span>
+        <span class="heart-icon">♡</span>
+        <img src="images/appliances.png" alt="Dishwasher"> <!-- placeholder image -->
+        <p class="category">DISHWASHERS</p>
+        <h4>Bosch Silent Dishwasher</h4>
+        <div class="feature-tags">
+          <span>INSTALMENT</span><span>FREE WARRANTY</span>
+        </div>
+        <div class="rating"><span>★★★★★</span> 4.8</div>
+        <div class="price-row">
+          <span class="current-price">$1,199</span>
+          <span class="old-price">$1,599</span>
+        </div>
+        <button class="add-to-cart-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          Add to Cart
+        </button>
+      </div>
+      <!-- Product 4 -->
+      <div class="product-card minimal">
+        <span class="discount-badge">-30%</span>
+        <span class="heart-icon">♡</span>
+        <img src="images/microwave.png" alt="Oven">
+        <p class="category">OVENS</p>
+        <h4>Samsung Smart Oven 60L</h4>
+        <div class="feature-tags">
+          <span>INSTALMENT</span><span>FREE WARRANTY</span>
+        </div>
+        <div class="rating"><span>★★★★★</span> 4.7</div>
+        <div class="price-row">
+          <span class="current-price">$649</span>
+          <span class="old-price">$899</span>
+        </div>
+        <button class="add-to-cart-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          Add to Cart
+        </button>
+      </div>
+      <!-- Product 5 -->
+      <div class="product-card minimal">
+        <span class="discount-badge">-10%</span>
+        <span class="heart-icon">♡</span>
+        <img src="images/microwave.png" alt="Microwave">
+        <p class="category">MICROWAVES</p>
+        <h4>Panasonic Inverter Microwave</h4>
+        <div class="feature-tags">
+          <span>INSTALMENT</span><span>FREE WARRANTY</span>
+        </div>
+        <div class="rating"><span>★★★★★</span> 4.6</div>
+        <div class="price-row">
+          <span class="current-price">$299</span>
+          <span class="old-price">$330</span>
+        </div>
+        <button class="add-to-cart-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          Add to Cart
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BEST SELLERS SECTION -->
+  <div class="product-section">
+    <h2 class="section-title">BEST SELLERS</h2>
+    <div class="products-grid-5">
+      <!-- Product 1 -->
+      <div class="product-card minimal">
+        <span class="discount-badge">-20%</span>
+        <span class="heart-icon">♡</span>
+        <img src="images/fridge.png"
+          onerror="this.src='https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=600&q=80'" alt="Fridge">
+        <p class="category">REFRIGERATORS</p>
+        <h4>Samsung Silver Refrigerator RB37</h4>
+        <div class="feature-tags">
+          <span>INSTALMENT</span><span>FREE WARRANTY</span>
+        </div>
+        <div class="rating"><span>★★★★★</span> 5.0</div>
+        <div class="price-row">
+          <span class="current-price">$899</span>
+          <span class="old-price">$1050</span>
+        </div>
+        <button class="add-to-cart-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          Add to Cart
+        </button>
+      </div>
+      <!-- Product 2 -->
+      <div class="product-card minimal">
+        <span class="discount-badge">-15%</span>
+        <span class="heart-icon">♡</span>
+        <img src="images/lg.png" alt="Washer">
+        <p class="category">LAUNDRY</p>
+        <h4>LG Front Load Washer 8.5kg</h4>
+        <div class="feature-tags">
+          <span>INSTALMENT</span><span>FREE WARRANTY</span>
+        </div>
+        <div class="rating"><span>★★★★★</span> 4.9</div>
+        <div class="price-row">
+          <span class="current-price">$749</span>
+          <span class="old-price">$880</span>
+        </div>
+        <button class="add-to-cart-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          Add to Cart
+        </button>
+      </div>
+      <!-- Product 3 -->
+      <div class="product-card minimal">
+        <span class="discount-badge">-25%</span>
+        <span class="heart-icon">♡</span>
+        <img src="images/appliances.png" alt="Dishwasher">
+        <p class="category">DISHWASHERS</p>
+        <h4>Bosch Silent Dishwasher</h4>
+        <div class="feature-tags">
+          <span>INSTALMENT</span><span>FREE WARRANTY</span>
+        </div>
+        <div class="rating"><span>★★★★★</span> 4.8</div>
+        <div class="price-row">
+          <span class="current-price">$1,199</span>
+          <span class="old-price">$1,599</span>
+        </div>
+        <button class="add-to-cart-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          Add to Cart
+        </button>
+      </div>
+      <!-- Product 4 -->
+      <div class="product-card minimal">
+        <span class="discount-badge">-30%</span>
+        <span class="heart-icon">♡</span>
+        <img src="images/microwave.png" alt="Oven">
+        <p class="category">OVENS</p>
+        <h4>Samsung Smart Oven 60L</h4>
+        <div class="feature-tags">
+          <span>INSTALMENT</span><span>FREE WARRANTY</span>
+        </div>
+        <div class="rating"><span>★★★★★</span> 4.7</div>
+        <div class="price-row">
+          <span class="current-price">$649</span>
+          <span class="old-price">$899</span>
+        </div>
+        <button class="add-to-cart-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          Add to Cart
+        </button>
+      </div>
+      <!-- Product 5 -->
+      <div class="product-card minimal">
+        <span class="discount-badge">-10%</span>
+        <span class="heart-icon">♡</span>
+        <img src="images/microwave.png" alt="Microwave">
+        <p class="category">MICROWAVES</p>
+        <h4>Panasonic Inverter Microwave</h4>
+        <div class="feature-tags">
+          <span>INSTALMENT</span><span>FREE WARRANTY</span>
+        </div>
+        <div class="rating"><span>★★★★★</span> 4.6</div>
+        <div class="price-row">
+          <span class="current-price">$299</span>
+          <span class="old-price">$330</span>
+        </div>
+        <button class="add-to-cart-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          Add to Cart
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS SECTION -->
+  <div class="testimonials-section">
+    <h2 class="section-title">WHAT OUR CUSTOMERS SAY</h2>
+    <p class="section-subtitle">Join thousands of satisfied customers who trust TechHouse for their home needs</p>
+
+    <!-- Stats Row -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <h3>500+</h3>
+        <p>Happy customers</p>
+      </div>
+      <div class="stat-card">
+        <h3>4.8/5</h3>
+        <p>Average Rating</p>
+      </div>
+      <div class="stat-card">
+        <h3>99%</h3>
+        <p>Satisfaction Rate</p>
+      </div>
+      <div class="stat-card">
+        <h3>24/7</h3>
+        <p>Customer support</p>
+      </div>
+    </div>
+
+    <!-- Reviews Row -->
+    <div class="reviews-row">
+      <!-- Review 1 -->
+      <div class="review-card">
+        <div class="review-header">
+          <span class="stars">★★★★★</span>
+          <span class="quote-icon">❝</span>
+        </div>
+        <p class="review-text">“The delivery was incredibly fast and the installation team was professional. My new
+          refrigerator works perfectly!”</p>
+        <div class="reviewer-info">
+          <div class="avatar">MA</div>
+          <div>
+            <h4>Maxmudov Abdulloh</h4>
+            <p>French Door Refrigerator</p>
+          </div>
+        </div>
+      </div>
+      <!-- Review 2 -->
+      <div class="review-card">
+        <div class="review-header">
+          <span class="stars">★★★★★</span>
+          <span class="quote-icon">❝</span>
+        </div>
+        <p class="review-text">“The delivery was incredibly fast and the installation team was professional. My new
+          refrigerator works perfectly!”</p>
+        <div class="reviewer-info">
+          <div class="avatar">MA</div>
+          <div>
+            <h4>Maxmudov Abdulloh</h4>
+            <p>French Door Refrigerator</p>
+          </div>
+        </div>
+      </div>
+      <!-- Review 3 -->
+      <div class="review-card">
+        <div class="review-header">
+          <span class="stars">★★★★★</span>
+          <span class="quote-icon">❝</span>
+        </div>
+        <p class="review-text">“The delivery was incredibly fast and the installation team was professional. My new
+          refrigerator works perfectly!”</p>
+        <div class="reviewer-info">
+          <div class="avatar">MA</div>
+          <div>
+            <h4>Maxmudov Abdulloh</h4>
+            <p>French Door Refrigerator</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ SECTION -->
+  <div class="faq-section">
+    <h2 class="section-title">FAQ</h2>
+    <div class="faq-container">
+      <div class="faq-left">
+        <h3>Any questions?<br>We got you.</h3>
+        <p>Yet bed any for assistance indulgence unpleasing. Not thoughts all exercise blessing. Indulgence way
+          everything joy alteration boisterous the attachment.</p>
+        <a href="#" class="faq-link">More FAQs →</a>
+      </div>
+      <div class="faq-right">
+        <div class="faq-item open">
+          <div class="faq-question">
+            <h4>How this work?</h4>
+            <span class="toggle">—</span>
+          </div>
+          <div class="faq-answer">
+            <p>Yet bed any for assistance indulgence unpleasing. Not thoughts all exercise blessing. Indulgence way
+              everything joy alteration boisterous the attachment.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            <h4>Are there any additional fee?</h4>
+            <span class="toggle">+</span>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            <h4>How long does delivery take?</h4>
+            <span class="toggle">+</span>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            <h4>What is your return policy?</h4>
+            <span class="toggle">+</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-col brand-col">
+        <h3 class="footer-logo">TechHouse</h3>
+        <p class="footer-desc">Open daily 10:00 AM – 9:00 PM across 5<br>Tashkent locations</p>
+
+        <div class="footer-contact">
+          <p class="contact-bold">Tashkent Tadbirkorlar 233</p>
+          <p class="contact-bold">+998 90 123 45 67</p>
+          <p class="contact-bold">techHouse@gmail.com</p>
+        </div>
+
+        <div class="social-icons">
+          <a href="#" aria-label="Facebook">
+            <svg fill="currentColor" width="20" height="20" viewBox="0 0 24 24">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+            </svg>
+          </a>
+          <a href="#" aria-label="Twitter">
+            <svg fill="currentColor" width="20" height="20" viewBox="0 0 24 24">
+              <path
+                d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z">
+              </path>
+            </svg>
+          </a>
+          <a href="#" aria-label="Instagram">
+            <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              width="20" height="20" viewBox="0 0 24 24">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </a>
+          <a href="#" aria-label="YouTube">
+            <svg fill="currentColor" width="20" height="20" viewBox="0 0 24 24">
+              <path
+                d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33zM9.75 15.02l5.75-3.27-5.75-3.27z">
+              </path>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>SHOPPING</h4>
+        <ul class="footer-links">
+          <li><a href="templates/cart.html">Your cart</a></li>
+          <li><a href="#">Your orders</a></li>
+          <li><a href="templates/compare.html">Compared items</a></li>
+          <li><a href="templates/liked.html">Wishlist items</a></li>
+          <li><a href="#">Shipping detail</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>MORE LINK</h4>
+        <ul class="footer-links">
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Gift Center</a></li>
+          <li><a href="#">Buying Guides</a></li>
+          <li><a href="#">New Arrivals</a></li>
+          <li><a href="#">Clearance</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col promo-col">
+        <h4>PROMO UPDATE</h4>
+        <div class="promo-item">
+          <div class="promo-header">
+            <span class="promo-date">14 May</span>
+          </div>
+          <p class="promo-text">TechHouse brings quality technology to your home. Enjoy transparent pricing, 24/7
+            support, and fast delivery city-wide</p>
+          <span class="promo-comments">3 comments</span>
+        </div>
+        <div class="promo-item">
+          <div class="promo-header">
+            <span class="promo-date">15 July</span>
+          </div>
+          <p class="promo-text">TechHouse brings quality technology to your home. Enjoy transparent pricing, 24/7
+            support, and fast delivery city-wide</p>
+          <span class="promo-comments">3 comments</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">TechHouse © - All rights reserved</div>
+  </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Locations - TechHouse</title>
+    <!-- Main Global Styles -->
+    <link rel="stylesheet" href="../style.css">
+    <!-- Locations Page Specific Styles -->
+    <link rel="stylesheet" href="../static/locations.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 3 5.18A2 2 0 0 1 5 3h3a2 2 0 0 1 2 1.72c.12.81.32 1.6.6 2.35a2 2 0 0 1-.45 2.11L9.09 10.91a16 16 0 0 0 6 6l1.73-1.06a2 2 0 0 1 2.11-.45c.75.28 1.54.48 2.35.6a2 2 0 0 1 1.72 2.02z" />
+            </svg>
+            <span>+998901234567</span>
+        </div>
+        <div><img width="12" src="https://img.icons8.com/ios-filled/50/FFFFFF/marker.png" alt="marker" />Tashkent</div>
+        <div>
+            <span><i class="fa-solid fa-store"></i> Shops</span>
+            <select class="lang-select">
+                <option>EN</option>
+                <option>RU</option>
+                <option>UZ</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="logo">
+            <img src="../images/logonav.png" alt="TechHouse" style="height: 50px; object-fit: contain;">
+        </div>
+        <nav class="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="filter.html">Discover</a>
+            <a href="about.html">About Us</a>
+            <a href="#" class="active">Locations</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+        <div class="nav-icons">
+            <a href="compare.html" class="icon-box" style="text-decoration: none;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="20" x2="18" y2="10"></line>
+                    <line x1="12" y1="20" x2="12" y2="4"></line>
+                    <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+            </a>
+            <a href="liked.html" class="icon-box" style="text-decoration: none;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+                    <path
+                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                    </path>
+                </svg>
+            </a>
+            <a href="cart.html" class="icon-box" style="text-decoration: none;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="9" cy="21" r="1"></circle>
+                    <circle cx="20" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                </svg>
+            </a>
+            <a href="profile.html" class="icon-box" style="text-decoration: none;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="locations-container">
+
+        <h1 class="page-title">Locations</h1>
+
+        <!-- Filter Bar -->
+        <div class="loc-filter-bar">
+            <div class="loc-search">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" placeholder="Search location...">
+            </div>
+            <div class="loc-tags">
+                <button class="loc-tag active">All Stores</button>
+                <button class="loc-tag">Tashkent</button>
+                <button class="loc-tag">Samarqand</button>
+                <button class="loc-tag">Bukhara</button>
+            </div>
+        </div>
+
+        <!-- Stores Grid -->
+        <div class="stores-grid">
+            <!-- Card 1 -->
+            <div class="store-card">
+                <img src="../images/appliences.png"
+                    onerror="this.src='https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80&w=2070&auto=format&fit=crop'"
+                    alt="Store Image" class="store-img">
+                <div class="store-info">
+                    <h3 class="store-name">TechHouse Tashkent Central</h3>
+
+                    <div class="info-row">
+                        <i class="fa-solid fa-location-dot loc-icon"></i>
+                        <span>Amir Temur Avenue 15, Tashkent, 100000</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fa-solid fa-phone loc-icon"></i>
+                        <span>+998 90 123 45 67</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fa-solid fa-envelope loc-icon"></i>
+                        <span>central@techhouse.uz</span>
+                    </div>
+
+                    <hr class="card-divider">
+
+                    <p class="working-hours-title">Working Hours</p>
+                    <div class="working-hours-row">
+                        <span>Mon-Sat:</span> <span>9:00 AM - 9:00 PM</span>
+                    </div>
+                    <div class="working-hours-row">
+                        <span>Sunday:</span> <span>10:00 AM - 7:00 PM</span>
+                    </div>
+
+                    <div class="card-buttons">
+                        <button class="btn-directions">Get Directions</button>
+                        <button class="btn-call">Call Us</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="store-card">
+                <img src="../images/appliences.png"
+                    onerror="this.src='https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80&w=2070&auto=format&fit=crop'"
+                    alt="Store Image" class="store-img">
+                <div class="store-info">
+                    <h3 class="store-name">TechHouse Yunusobod</h3>
+
+                    <div class="info-row">
+                        <i class="fa-solid fa-location-dot loc-icon"></i>
+                        <span>Amir Temur Avenue 15, Tashkent, 100000</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fa-solid fa-phone loc-icon"></i>
+                        <span>+998 90 123 45 67</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fa-solid fa-envelope loc-icon"></i>
+                        <span>central@techhouse.uz</span>
+                    </div>
+
+                    <hr class="card-divider">
+
+                    <p class="working-hours-title">Working Hours</p>
+                    <div class="working-hours-row">
+                        <span>Mon-Sat:</span> <span>9:00 AM - 9:00 PM</span>
+                    </div>
+                    <div class="working-hours-row">
+                        <span>Sunday:</span> <span>10:00 AM - 7:00 PM</span>
+                    </div>
+
+                    <div class="card-buttons">
+                        <button class="btn-directions">Get Directions</button>
+                        <button class="btn-call">Call Us</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="store-card">
+                <img src="../images/appliences.png"
+                    onerror="this.src='https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80&w=2070&auto=format&fit=crop'"
+                    alt="Store Image" class="store-img">
+                <div class="store-info">
+                    <h3 class="store-name">TechHouse Chilonzor</h3>
+
+                    <div class="info-row">
+                        <i class="fa-solid fa-location-dot loc-icon"></i>
+                        <span>Amir Temur Avenue 15, Tashkent, 100000</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fa-solid fa-phone loc-icon"></i>
+                        <span>+998 90 123 45 67</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fa-solid fa-envelope loc-icon"></i>
+                        <span>central@techhouse.uz</span>
+                    </div>
+
+                    <hr class="card-divider">
+
+                    <p class="working-hours-title">Working Hours</p>
+                    <div class="working-hours-row">
+                        <span>Mon-Sat:</span> <span>9:00 AM - 9:00 PM</span>
+                    </div>
+                    <div class="working-hours-row">
+                        <span>Sunday:</span> <span>10:00 AM - 7:00 PM</span>
+                    </div>
+
+                    <div class="card-buttons">
+                        <button class="btn-directions">Get Directions</button>
+                        <button class="btn-call">Call Us</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="store-card">
+                <img src="../images/appliences.png"
+                    onerror="this.src='https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80&w=2070&auto=format&fit=crop'"
+                    alt="Store Image" class="store-img">
+                <div class="store-info">
+                    <h3 class="store-name">TechHouse Tashkent Central</h3>
+
+                    <div class="info-row">
+                        <i class="fa-solid fa-location-dot loc-icon"></i>
+                        <span>Amir Temur Avenue 15, Tashkent, 100000</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fa-solid fa-phone loc-icon"></i>
+                        <span>+998 90 123 45 67</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fa-solid fa-envelope loc-icon"></i>
+                        <span>central@techhouse.uz</span>
+                    </div>
+
+                    <hr class="card-divider">
+
+                    <p class="working-hours-title">Working Hours</p>
+                    <div class="working-hours-row">
+                        <span>Mon-Sat:</span> <span>9:00 AM - 9:00 PM</span>
+                    </div>
+                    <div class="working-hours-row">
+                        <span>Sunday:</span> <span>10:00 AM - 7:00 PM</span>
+                    </div>
+
+                    <div class="card-buttons">
+                        <button class="btn-directions">Get Directions</button>
+                        <button class="btn-call">Call Us</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Map Section -->
+        <div class="map-section-wrapper">
+            <h2 class="map-title">Find Us on the Map</h2>
+            <div class="map-container">
+                <div class="map-img-box">
+                    <!-- Placeholder map image -->
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2994.50285623838!2d69.2400732152912!3d41.31108107927051!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38ae8b5cf3e9c9b5%3A0x695f265691741589!2sTashkent%2C%20Uzbekistan!5e0!3m2!1sen!2s!4v1655000000000!5m2!1sen!2s"
+                        class="map-frame" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+                <div class="map-contact-box">
+                    <h3>Can’t Find a Store near You?</h3>
+                    <p>Contact us and we’ll help you get the products you need</p>
+                    <button class="btn-contact-gold">Contact Us</button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-col brand-col">
+                <h3 class="footer-logo">TechHouse</h3>
+                <p class="footer-desc">Open daily 10:00 AM – 9:00 PM across 5<br>Tashkent locations</p>
+
+                <div class="footer-contact">
+                    <p class="contact-bold">Tashkent Tadbirkorlar 233</p>
+                    <p class="contact-bold">+998 90 123 45 67</p>
+                    <p class="contact-bold">techHouse@gmail.com</p>
+                </div>
+
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook">
+                        <svg fill="currentColor" width="20" height="20" viewBox="0 0 24 24">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="Twitter">
+                        <svg fill="currentColor" width="20" height="20" viewBox="0 0 24 24">
+                            <path
+                                d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z">
+                            </path>
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="Instagram">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" width="20" height="20" viewBox="0 0 24 24">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="YouTube">
+                        <svg fill="currentColor" width="20" height="20" viewBox="0 0 24 24">
+                            <path
+                                d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33zM9.75 15.02l5.75-3.27-5.75-3.27z">
+                            </path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>SHOPPING</h4>
+                <ul class="footer-links">
+                    <li><a href="cart.html">Your cart</a></li>
+                    <li><a href="#">Your orders</a></li>
+                    <li><a href="compare.html">Compared items</a></li>
+                    <li><a href="liked.html">Wishlist items</a></li>
+                    <li><a href="#">Shipping detail</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>MORE LINK</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Gift Center</a></li>
+                    <li><a href="#">Buying Guides</a></li>
+                    <li><a href="#">New Arrivals</a></li>
+                    <li><a href="#">Clearance</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col promo-col">
+                <h4>PROMO UPDATE</h4>
+                <div class="promo-item">
+                    <div class="promo-header">
+                        <span class="promo-date">14 May</span>
+                    </div>
+                    <p class="promo-text">TechHouse brings quality technology to your home. Enjoy transparent pricing,
+                        24/7
+                        support, and fast delivery city-wide</p>
+                    <span class="promo-comments">3 comments</span>
+                </div>
+                <div class="promo-item">
+                    <div class="promo-header">
+                        <span class="promo-date">15 July</span>
+                    </div>
+                    <p class="promo-text">TechHouse brings quality technology to your home. Enjoy transparent pricing,
+                        24/7
+                        support, and fast delivery city-wide</p>
+                    <span class="promo-comments">3 comments</span>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">TechHouse © - All rights reserved</div>
+    </footer>
+
+</body>
+
+</html>

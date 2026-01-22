@@ -1,0 +1,219 @@
+/* Compare Page Styles */
+
+/* Reuse global container and layout styles */
+.compare-page-container {
+    padding-top: 50px;
+    padding-bottom: 100px;
+}
+
+.compare-title {
+    font-size: 32px;
+    font-family: serif;
+    margin-bottom: 40px;
+    font-weight: 700;
+    color: #333;
+}
+
+/* Comparison Table Layout */
+.comparison-table-wrapper {
+    overflow-x: auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    padding: 20px;
+}
+
+.compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 800px;
+}
+
+.compare-table th,
+.compare-table td {
+    padding: 20px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+    vertical-align: top;
+}
+
+.compare-table th {
+    width: 20%;
+    background: #f9f9f9;
+    font-weight: 700;
+    color: #555;
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    position: sticky;
+    left: 0;
+    z-index: 10;
+    border-right: 1px solid #eee;
+}
+
+.compare-table td {
+    width: 26%;
+    /* 3 products approx */
+    position: relative;
+    background: #fff;
+}
+
+/* Product Header in Table */
+.compare-product-header {
+    text-align: center;
+}
+
+.compare-product-img {
+    width: 160px;
+    height: 160px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.compare-product-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #333;
+    line-height: 1.4;
+}
+
+.compare-product-price {
+    font-size: 18px;
+    font-weight: 800;
+    color: #2c3e50;
+    margin-bottom: 15px;
+}
+
+.remove-compare-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    color: #999;
+    cursor: pointer;
+    font-size: 18px;
+    transition: color 0.2s;
+}
+
+.remove-compare-btn:hover {
+    color: #ff5a5a;
+}
+
+/* Feature Rows */
+.compare-feature-row {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.6;
+}
+
+.compare-table tr:last-child td {
+    border-bottom: none;
+}
+
+.compare-empty-col {
+    vertical-align: middle;
+    text-align: center;
+}
+
+.add-product-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 200px;
+    border: 2px dashed #ddd;
+    border-radius: 8px;
+    color: #999;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.add-product-placeholder:hover {
+    border-color: #4C8787;
+    color: #4C8787;
+}
+
+.add-product-placeholder i {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.add-product-placeholder span {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Action Buttons */
+.compare-action-btn {
+    width: 100%;
+    padding: 10px;
+    background: #4C8787;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.compare-action-btn:hover {
+    background: #366060;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .compare-table th {
+        position: static;
+        border-right: none;
+    }
+
+    .compare-table {
+        display: block;
+    }
+
+    .compare-table thead,
+    .compare-table tbody,
+    .compare-table th,
+    .compare-table td,
+    .compare-table tr {
+        display: block;
+    }
+
+    .compare-table thead tr {
+        position: absolute;
+        top: -9999px;
+        left: -9999px;
+    }
+
+    .compare-table td {
+        position: relative;
+        padding-left: 50%;
+        width: 100%;
+        border: none;
+        border-bottom: 1px solid #eee;
+    }
+
+    .compare-table td:before {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        width: 45%;
+        padding-right: 10px;
+        white-space: nowrap;
+        font-weight: bold;
+    }
+
+    /* This generic responsive table approach might be too complex for a specific comparison page layouts.
+       Let's stick to horizontal scrolling for small screens as defined by .comparison-table-wrapper styling.
+    */
+    .compare-table th,
+    .compare-table td {
+        display: table-cell;
+    }
+
+    .compare-table {
+        display: table;
+    }
+}

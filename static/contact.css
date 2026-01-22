@@ -1,0 +1,253 @@
+/* Contact Page Specific Styles */
+body {
+    background-color: #fff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.contact-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+.page-title {
+    text-align: center;
+    font-size: 36px;
+    color: #333;
+    font-family: serif;
+    margin-bottom: 60px;
+    font-weight: 700;
+}
+
+/* Main Grid: Form + Newsletter */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 80px;
+}
+
+/* Contact Form */
+.contact-form-section {
+    display: flex;
+    flex-direction: column;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+.form-row input {
+    flex: 1;
+}
+
+input,
+textarea {
+    padding: 15px;
+    border: 1px solid #ccc;
+    /* Lighter border */
+    border-radius: 25px;
+    /* Rounded pill inputs */
+    font-size: 14px;
+    outline: none;
+    color: #555;
+    font-family: inherit;
+}
+
+textarea {
+    border-radius: 20px;
+    resize: vertical;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #9facbd;
+    /* Light placeholder text */
+}
+
+input:focus,
+textarea:focus {
+    border-color: #548C8C;
+}
+
+.full-width {
+    width: 100%;
+}
+
+.btn-submit {
+    background-color: #548C8C;
+    /* Teal */
+    color: #fff;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 16px;
+    width: 150px;
+    /* Fixed width button like design */
+    transition: background 0.3s;
+}
+
+.btn-submit:hover {
+    background-color: #427070;
+}
+
+/* Newsletter Section */
+.newsletter-section {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    height: 400px;
+    /* Approximate height */
+    /* Background Image */
+    background: url('https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=1932&auto=format&fit=crop') no-repeat center center/cover;
+}
+
+.newsletter-overlay {
+    background-color: rgba(84, 140, 140, 0.85);
+    /* Teal overlay with opacity */
+    width: 100%;
+    height: 100%;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: #fff;
+}
+
+.newsletter-overlay h2 {
+    font-family: serif;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.newsletter-overlay p {
+    margin-bottom: 30px;
+    line-height: 1.6;
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.newsletter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.btn-newsletter-black {
+    background-color: #000;
+    color: #fff;
+    border: none;
+    padding: 12px;
+    border-radius: 25px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.3s;
+}
+
+.btn-newsletter-black:hover {
+    opacity: 0.8;
+}
+
+/* Contact Info Cards */
+.contact-info-cards {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 80px;
+}
+
+.info-card {
+    flex: 1;
+    padding: 30px;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    /* Subtle shadow */
+}
+
+/* Specific Card Styles */
+.teal-bg {
+    background-color: #548C8C;
+    color: #fff;
+}
+
+.light-teal-bg {
+    background-color: #98B9B9;
+    /* Lighter teal/greyish */
+    color: #fff;
+}
+
+.white-bg {
+    background-color: #fff;
+    border: 1px solid #eee;
+    color: #333;
+}
+
+.info-card i {
+    font-size: 24px;
+}
+
+.info-card h2 {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.info-card p {
+    font-size: 12px;
+    line-height: 1.5;
+    opacity: 0.9;
+}
+
+.teal-text {
+    color: #548C8C;
+}
+
+.grey-text {
+    color: #777;
+}
+
+/* Map Section */
+.contact-map-section {
+    border-radius: 20px;
+    overflow: hidden;
+    height: 350px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.contact-map-frame {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-info-cards {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 600px) {
+    .form-row {
+        flex-direction: column;
+    }
+
+    .newsletter-section {
+        height: auto;
+    }
+}
