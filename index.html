@@ -129,14 +129,14 @@
 
     <div class="catalog-bar">
       <button class="catalog-btn">☰ Catalog</button>
-      <input type="text" placeholder="Search products...">
+      <input id = "searchInput" type="text" placeholder="Search products...">
     </div>
 
     <div class="product-section">
 
       <div class="products-grid-5">
         <!-- Product 1 -->
-        <div class="product-card minimal">
+        <div class="product-card minimal" data-name="Samsung Silver Refrigerator RB37" data-category="kitchen">
           <span class="discount-badge">-20%</span>
           <span class="heart-icon">♡</span>
           <a href="templates/product.html" style="text-decoration: none; color: inherit;">
@@ -164,7 +164,7 @@
           </button>
         </div>
         <!-- Product 2 -->
-        <div class="product-card minimal">
+        <div class="product-card minimal" data-name="LG Front Load Washer" data-category="cleaning">
           <span class="discount-badge">-15%</span>
           <span class="heart-icon">♡</span>
           <a href="templates/product.html" style="text-decoration: none; color: inherit;">
@@ -191,7 +191,7 @@
           </button>
         </div>
         <!-- Product 3 -->
-        <div class="product-card minimal">
+        <div class="product-card minimal" data-name="Bosch Silent Dishwasher" data-category="kitchen">
           <span class="discount-badge">-25%</span>
           <span class="heart-icon">♡</span>
           <a href="templates/product.html" style="text-decoration: none; color: inherit;">
@@ -218,7 +218,7 @@
           </button>
         </div>
         <!-- Product 4 -->
-        <div class="product-card minimal">
+        <div class="product-card minimal" data-name="Samsung Smart Oven" data-category="kitchen">
           <span class="discount-badge">-30%</span>
           <span class="heart-icon">♡</span>
           <a href="templates/product.html" style="text-decoration: none; color: inherit;">
@@ -245,7 +245,7 @@
           </button>
         </div>
         <!-- Product 5 -->
-        <div class="product-card minimal">
+        <div class="product-card minimal" data-name="Panasonic Inverter Microwave" data-category="kitchen">
           <span class="discount-badge">-10%</span>
           <span class="heart-icon">♡</span>
           <a href="templates/product.html" style="text-decoration: none; color: inherit;">
@@ -278,7 +278,7 @@
     <div class="product-section">
       <div class="products-grid-5">
         <!-- Product 1 -->
-        <div class="product-card minimal">
+        <div class="product-card minimal" data-name="Samsung Silver Refrigerator" data-category="kitchen">
           <span class="discount-badge">-20%</span>
           <span class="heart-icon">♡</span>
           <img src="images/fridge.png"
@@ -304,7 +304,7 @@
           </button>
         </div>
         <!-- Product 2 -->
-        <div class="product-card minimal">
+        <div class="product-card minimal" data-name="LG Front Load Washer" data-category="cleaning">
           <span class="discount-badge">-15%</span>
           <span class="heart-icon">♡</span>
           <img src="images/lg.png" alt="Washer">
@@ -329,7 +329,7 @@
           </button>
         </div>
         <!-- Product 3 -->
-        <div class="product-card minimal">
+        <div class="product-card minimal" data-name="Bosch Silent Dishwasher" data-category="kitchen">
           <span class="discount-badge">-25%</span>
           <span class="heart-icon">♡</span>
           <img src="images/appliances.png" alt="Dishwasher">
@@ -354,7 +354,7 @@
           </button>
         </div>
         <!-- Product 4 -->
-        <div class="product-card minimal">
+        <div class="product-card minimal" data-name="Samsung Smart Oven 60L" data-category="kitchen">
           <span class="discount-badge">-30%</span>
           <span class="heart-icon">♡</span>
           <img src="images/microwave.png" alt="Oven">
@@ -379,7 +379,7 @@
           </button>
         </div>
         <!-- Product 5 -->
-        <div class="product-card minimal">
+        <div class="product-card minimal" data-name="Panasonic Inverter Microwave" data-category="kitchen" >
           <span class="discount-badge">-10%</span>
           <span class="heart-icon">♡</span>
           <img src="images/microwave.png" alt="Microwave">
@@ -998,7 +998,7 @@
     </div>
     <div class="footer-bottom">TechHouse © - All rights reserved</div>
   </footer>
-
+  <script src="script.js"></script>
 </body>
 
 </html>
