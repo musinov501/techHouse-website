@@ -49,19 +49,21 @@
           <line x1="6" y1="20" x2="6" y2="14"></line>
         </svg>
       </a>
-      <a href="templates/liked.html" class="icon-box" style="text-decoration: none;">
+      <a href="templates/liked.html" class="icon-box" style="text-decoration: none; position: relative;">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="none">
           <path
             d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
           </path>
         </svg>
+        <span id="liked-badge" class="cart-badge" style="display: none;">0</span>
       </a>
-      <a href="templates/cart.html" class="icon-box" style="text-decoration: none;">
+      <a href="templates/cart.html" class="icon-box" style="text-decoration: none; position: relative;">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M9 20a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"></path>
           <path d="M20 20a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"></path>
           <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
         </svg>
+        <span id="cart-badge" class="cart-badge" style="display: none;">0</span>
       </a>
       <a href="templates/profile.html" class="icon-box" style="text-decoration: none;">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -127,9 +129,17 @@
 
     </div>
 
-    <div class="catalog-bar">
-      <button class="catalog-btn">☰ Catalog</button>
-      <input id = "searchInput" type="text" placeholder="Search products...">
+    <div class="catalog-bar" style="position: relative;">
+      <button class="catalog-btn" id="catalog-btn">☰ Catalog</button>
+      <div id="category-dropdown" class="category-dropdown">
+        <div class="category-item" data-category="all">All Categories</div>
+        <div class="category-item" data-category="kitchen">Kitchen</div>
+        <div class="category-item" data-category="cleaning">Cleaning</div>
+        <div class="category-item" data-category="dishwashers">Dishwashers</div>
+        <div class="category-item" data-category="ovens">Ovens</div>
+        <div class="category-item" data-category="microwaves">Microwaves</div>
+      </div>
+      <input id="searchInput" type="text" placeholder="Search products...">
     </div>
 
     <div class="product-section">
@@ -379,7 +389,7 @@
           </button>
         </div>
         <!-- Product 5 -->
-        <div class="product-card minimal" data-name="Panasonic Inverter Microwave" data-category="kitchen" >
+        <div class="product-card minimal" data-name="Panasonic Inverter Microwave" data-category="kitchen">
           <span class="discount-badge">-10%</span>
           <span class="heart-icon">♡</span>
           <img src="images/microwave.png" alt="Microwave">
@@ -998,6 +1008,7 @@
     </div>
     <div class="footer-bottom">TechHouse © - All rights reserved</div>
   </footer>
+  <script src="assets/js/cart-utils.js"></script>
   <script src="script.js"></script>
 </body>
 

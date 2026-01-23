@@ -122,7 +122,25 @@ body {
     align-self: stretch;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: flex-start;
+    /* Changed from space-between to allow content flow */
+    transition: all 0.3s ease;
+    overflow: hidden;
+    /* Hide content when closed */
+}
+
+/* User requested open/close logic. We will control max-height or height via JS toggling a class. */
+.filter-sidebar.closed {
+    height: 90px;
+    /* Only header visible */
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+@media (max-width: 1024px) {
+    .filter-sidebar.closed {
+        height: 60px;
+    }
 }
 
 .main-filter-content {
@@ -279,6 +297,11 @@ body {
     gap: 8px;
     font-size: 13px;
     color: #555;
+}
+
+.color-item:hover {
+    cursor: pointer;
+    text-decoration: underline;
 }
 
 .swatch {

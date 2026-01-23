@@ -996,6 +996,12 @@ body {
   color: #ff5a5a;
 }
 
+.product-card.minimal .heart-icon.liked {
+  color: #ff5a5a;
+  fill: #ff5a5a;
+  transform: scale(1.1);
+}
+
 .product-card.minimal img {
   width: 100%;
   height: 160px;
@@ -1508,4 +1514,80 @@ body {
   .products {
     grid-template-columns: 1fr
   }
+}
+
+/* Category Dropdown */
+.category-dropdown {
+  display: none;
+  /* Controlled by JS */
+  position: absolute;
+  top: 55px;
+  /* Below the catalog button */
+  left: 0;
+  background: #fff;
+  min-width: 220px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  overflow: hidden;
+  padding: 8px 0;
+  border: 1px solid #eee;
+}
+
+.category-dropdown.active {
+  display: block;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.category-item {
+  padding: 12px 20px;
+  color: #555;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  border-bottom: 1px solid #f9f9f9;
+}
+
+.category-item:last-child {
+  border-bottom: none;
+}
+
+.category-item:hover {
+  background: #f0f7f7;
+  color: #4C8787;
+  padding-left: 25px;
+  /* Slight movement effect */
+}
+
+/* Cart Badge */
+.cart-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background-color: #ff5a5a;
+  color: white;
+  border-radius: 50%;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  border: 1px solid #fff;
 }

@@ -41,6 +41,18 @@ body {
     /* placeholder bg */
     cursor: pointer;
     transition: border-color 0.3s;
+    overflow: hidden;
+    /* Ensure image doesn't overflow */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
 }
 
 .thumb:hover,
@@ -140,7 +152,7 @@ body {
     font-family: serif;
 
     background-color: #548C8C;
- 
+
     display: inline-block;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 }
