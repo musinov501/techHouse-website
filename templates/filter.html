@@ -108,7 +108,7 @@
 
         <!-- Categories Row -->
         <div class="categories-grid">
-            <div class="category-card">
+            <div class="category-card" data-category="kitchen">
                 <div class="cat-icon">
                     <svg viewBox="0 0 24 24">
                         <path
@@ -117,7 +117,7 @@
                 </div>
                 <span class="cat-text">Kitchen<br>Appliances</span>
             </div>
-            <div class="category-card">
+            <div class="category-card" data-category="cleaning">
                 <div class="cat-icon">
                     <svg viewBox="0 0 24 24">
                         <path
@@ -126,7 +126,7 @@
                 </div>
                 <span class="cat-text">Cleaning<br>Appliances</span>
             </div>
-            <div class="category-card">
+            <div class="category-card" data-category="climate">
                 <div class="cat-icon">
                     <svg viewBox="0 0 24 24">
                         <path
@@ -135,7 +135,7 @@
                 </div>
                 <span class="cat-text">Heating and<br>cooling devices</span>
             </div>
-            <div class="category-card">
+            <div class="category-card" data-category="personal">
                 <div class="cat-icon">
                     <svg viewBox="0 0 24 24">
                         <path
@@ -144,7 +144,7 @@
                 </div>
                 <span class="cat-text">Personal care<br>devices</span>
             </div>
-            <div class="category-card">
+            <div class="category-card" data-category="smart">
                 <div class="cat-icon">
                     <svg viewBox="0 0 24 24">
                         <path d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3zm0 2.5l6 5.4V19h-4v-6H10v6H6v-8.1l6-5.4z" />
@@ -263,7 +263,8 @@
                 <!-- PRODUCTS GRID -->
                 <div class="filtered-products-grid">
                     <!-- Card 1 -->
-                    <div class="product-card minimal" data-brand="samsung" data-origin="china" data-color="white">
+                    <div class="product-card minimal" data-brand="samsung" data-origin="china" data-color="white"
+                        data-category="kitchen">
                         <span class="discount-badge">-20%</span>
                         <span class="heart-icon">♡</span>
                         <a href="product.html" style="text-decoration: none; color: inherit;">
@@ -293,10 +294,11 @@
                     </div>
 
                     <!-- Card 2 -->
-                    <div class="product-card minimal" data-brand="artel" data-origin="uzbekistan" data-color="black">
+                    <div class="product-card minimal" data-brand="artel" data-origin="uzbekistan" data-color="black"
+                        data-category="kitchen">
                         <span class="discount-badge">-20%</span>
                         <span class="heart-icon" style="color: #ff5a5a;">♥</span>
-                        <img src="../images/fridge.png"
+                        <img src="https://assets.asaxiy.uz/product/items/desktop/c4ca4238a0b923820dcc509a6f75849b2023012610432441578i6slAOhnw5.png.webp"
                             onerror="this.src='https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=600&q=80'"
                             alt="Fridge">
                         <p class="category">REFRIGERATORS</p>
@@ -321,10 +323,11 @@
                     </div>
 
                     <!-- Card 3 -->
-                    <div class="product-card minimal" data-brand="Toshiba" data-origin="turkey" data-color="gray">
+                    <div class="product-card minimal" data-brand="Toshiba" data-origin="turkey" data-color="gray"
+                        data-category="kitchen">
                         <span class="discount-badge">-20%</span>
                         <span class="heart-icon" style="color: #ff5a5a;">♥</span>
-                        <img src="../images/fridge.png"
+                        <img src="https://cbh-electrical.com/wp-content/uploads/2022/09/GR-RT300WE.jpeg"
                             onerror="this.src='https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=600&q=80'"
                             alt="Fridge">
                         <p class="category">REFRIGERATORS</p>
@@ -349,10 +352,11 @@
                     </div>
 
                     <!-- Row 2 Card 1 -->
-                    <div class="product-card minimal" data-brand="samsung" data-origin="china" data-color="red">
+                    <div class="product-card minimal" data-brand="samsung" data-origin="china" data-color="red"
+                        data-category="kitchen">
                         <span class="discount-badge">-10%</span>
                         <span class="heart-icon">♡</span>
-                        <img src="../images/fridge.png"
+                        <img src="https://bigchill.com/Images/Products/retrooriginalfridge-red.jpg"
                             onerror="this.src='https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=600&q=80'"
                             alt="Fridge">
                         <p class="category">REFRIGERATORS</p>
@@ -377,21 +381,23 @@
                     </div>
 
                     <!-- Row 2 Card 2 -->
-                    <div class="product-card minimal" data-brand="samsung" data-origin="china" data-color="white">
-                        <span class="discount-badge">-20%</span>
-                        <span class="heart-icon" style="color: #ff5a5a;">♥</span>
-                        <img src="../images/fridge.png"
-                            onerror="this.src='https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=600&q=80'"
-                            alt="Fridge">
-                        <p class="category">REFRIGERATORS</p>
-                        <h4>Samsung Bespoke White</h4>
+                    <!-- Card Cleaning 1 -->
+                    <div class="product-card minimal" data-brand="LG" data-origin="korea" data-color="white"
+                        data-category="cleaning">
+                        <span class="discount-badge">-15%</span>
+                        <span class="heart-icon">♡</span>
+                        <a href="product.html" style="text-decoration: none; color: inherit;">
+                            <img src="../images/lg.png" alt="Washer">
+                            <p class="category">LAUNDRY</p>
+                            <h4>LG Front Load Washer 9kg</h4>
+                        </a>
                         <div class="feature-tags">
-                            <span>Custom Panel</span><span>White Glass</span><span>Flex</span>
+                            <span>Steam Wash</span><span>AI DD</span><span>TurboWash</span>
                         </div>
-                        <div class="rating"><span>★★★★★</span> 5.0</div>
+                        <div class="rating"><span>★★★★★</span> 4.8</div>
                         <div class="price-row">
-                            <span class="current-price">$1,200</span>
-                            <span class="old-price">$1,400</span>
+                            <span class="current-price">$750</span>
+                            <span class="old-price">$880</span>
                         </div>
                         <button class="add-to-cart-btn">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -405,21 +411,24 @@
                     </div>
 
                     <!-- Row 2 Card 3 -->
-                    <div class="product-card minimal" data-brand="samsung" data-origin="usa" data-color="black">
-                        <span class="discount-badge">-20%</span>
-                        <span class="heart-icon" style="color: #ff5a5a;">♥</span>
-                        <img src="../images/fridge.png"
-                            onerror="this.src='https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=600&q=80'"
-                            alt="Fridge">
-                        <p class="category">REFRIGERATORS</p>
-                        <h4>Samsung Bespoke Black</h4>
+                    <!-- Card Cleaning 2 -->
+                    <div class="product-card minimal" data-brand="samsung" data-origin="thailand" data-color="gray"
+                        data-category="cleaning">
+                        <span class="discount-badge">-10%</span>
+                        <span class="heart-icon">♡</span>
+                        <a href="product.html" style="text-decoration: none; color: inherit;">
+                            <!-- Placeholder image for vacuum/washer if not available, using washer image -->
+                            <img src="https://olcha.uz/image/700x700/products/2018-04-06/pylesos-samsung-vc20m255awb-2333-3.jpg" style="filter: hue-rotate(45deg);" alt="Washer">
+                            <p class="category">VACUUM</p>
+                            <h4>Samsung Jet 90 Stick Vacuum</h4>
+                        </a>
                         <div class="feature-tags">
-                            <span>Custom Panel</span><span>Matte Black</span><span>Smart</span>
+                            <span>200W Suction</span><span>HEPA</span><span>Cordless</span>
                         </div>
-                        <div class="rating"><span>★★★★★</span> 5.0</div>
+                        <div class="rating"><span>★★★★★</span> 4.7</div>
                         <div class="price-row">
-                            <span class="current-price">$1,250</span>
-                            <span class="old-price">$1,450</span>
+                            <span class="current-price">$499</span>
+                            <span class="old-price">$599</span>
                         </div>
                         <button class="add-to-cart-btn">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -433,21 +442,24 @@
                     </div>
 
                     <!-- Row 3 Card 1 -->
-                    <div class="product-card minimal" data-brand="samsung" data-origin="turkey" data-color="gray">
-                        <span class="discount-badge">-20%</span>
+                    <!-- Card Personal 1 -->
+                    <div class="product-card minimal" data-brand="dyson" data-origin="uk" data-color="purple"
+                        data-category="personal">
+                        <span class="discount-badge">-5%</span>
                         <span class="heart-icon">♡</span>
-                        <img src="../images/fridge.png"
-                            onerror="this.src='https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=600&q=80'"
-                            alt="Fridge">
-                        <p class="category">REFRIGERATORS</p>
-                        <h4>Samsung Titanium 300L</h4>
+                        <a href="product.html" style="text-decoration: none; color: inherit;">
+                            <img src="https://dyson-uzbekistan.uz/media/images/Dyson_Supersonic.original.format-webp.webp"
+                                alt="Hair Dryer">
+                            <p class="category">HAIR CARE</p>
+                            <h4>Dyson Supersonic Hair Dryer</h4>
+                        </a>
                         <div class="feature-tags">
-                            <span>Titanium Finish</span><span>Top Mount</span><span>CoolPack</span>
+                            <span>Ionic</span><span>Fast Drying</span><span>Magnetic</span>
                         </div>
-                        <div class="rating"><span>★★★★★</span> 4.8</div>
+                        <div class="rating"><span>★★★★★</span> 4.9</div>
                         <div class="price-row">
-                            <span class="current-price">$600</span>
-                            <span class="old-price">$750</span>
+                            <span class="current-price">$399</span>
+                            <span class="old-price">$420</span>
                         </div>
                         <button class="add-to-cart-btn">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -461,21 +473,23 @@
                     </div>
 
                     <!-- Row 3 Card 2 -->
-                    <div class="product-card minimal" data-brand="samsung" data-origin="dubai" data-color="white">
-                        <span class="discount-badge">-20%</span>
-                        <span class="heart-icon" style="color: #ff5a5a;">♥</span>
-                        <img src="../images/fridge.png"
-                            onerror="this.src='https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=600&q=80'"
-                            alt="Fridge">
-                        <p class="category">REFRIGERATORS</p>
-                        <h4>Samsung Luxe Edition</h4>
+                    <!-- Card Climate 1 -->
+                    <div class="product-card minimal" data-brand="artel" data-origin="uzbekistan" data-color="white"
+                        data-category="climate">
+                        <span class="discount-badge">-15%</span>
+                        <span class="heart-icon">♡</span>
+                        <a href="product.html" style="text-decoration: none; color: inherit;">
+                            <img src="https://assets.chakana.uz/product/items/desktop/65c5f63727a09.png" alt="AC">
+                            <p class="category">AIR CONDITIONING</p>
+                            <h4>Artel Inverter Air Conditioner</h4>
+                        </a>
                         <div class="feature-tags">
-                            <span>Gold Accents</span><span>Premium</span><span>Digital Inverter</span>
+                            <span>12000 BTU</span><span>Inverter</span><span>Silent</span>
                         </div>
-                        <div class="rating"><span>★★★★★</span> 5.0</div>
+                        <div class="rating"><span>★★★★★</span> 4.8</div>
                         <div class="price-row">
-                            <span class="current-price">$1,100</span>
-                            <span class="old-price">$1,300</span>
+                            <span class="current-price">$350</span>
+                            <span class="old-price">$410</span>
                         </div>
                         <button class="add-to-cart-btn">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -489,21 +503,24 @@
                     </div>
 
                     <!-- Row 3 Card 3 -->
-                    <div class="product-card minimal" data-brand="samsung" data-origin="russia" data-color="black">
-                        <span class="discount-badge">-20%</span>
-                        <span class="heart-icon" style="color: #ff5a5a;">♥</span>
-                        <img src="../images/fridge.png"
-                            onerror="this.src='https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=600&q=80'"
-                            alt="Fridge">
-                        <p class="category">REFRIGERATORS</p>
-                        <h4>Samsung Family Hub</h4>
+                    <!-- Card Smart 1 -->
+                    <div class="product-card minimal" data-brand="google" data-origin="usa" data-color="white"
+                        data-category="smart">
+                        <span class="discount-badge">-25%</span>
+                        <span class="heart-icon">♡</span>
+                        <a href="product.html" style="text-decoration: none; color: inherit;">
+                            <img src="https://images.unsplash.com/photo-1558089687-f282ffcbc126?w=600&q=80"
+                                alt="Smart Home">
+                            <p class="category">SMART HOME</p>
+                            <h4>Google Nest Hub Max</h4>
+                        </a>
                         <div class="feature-tags">
-                            <span>Touch Screen</span><span>Smart Things</span><span>View Inside</span>
+                            <span>Touch Screen</span><span>Assistant</span><span>Camera</span>
                         </div>
-                        <div class="rating"><span>★★★★★</span> 5.0</div>
+                        <div class="rating"><span>★★★★★</span> 4.6</div>
                         <div class="price-row">
-                            <span class="current-price">$2,000</span>
-                            <span class="old-price">$2,200</span>
+                            <span class="current-price">$229</span>
+                            <span class="old-price">$299</span>
                         </div>
                         <button class="add-to-cart-btn">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"

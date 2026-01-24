@@ -83,6 +83,20 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    const categoryCards = document.querySelectorAll(".category-card");
+    categoryCards.forEach(card => {
+        card.addEventListener("click", () => {
+             // Toggle selection: deselect others, toggle click
+             const isSelected = card.classList.contains("selected");
+             categoryCards.forEach(c => c.classList.remove("selected"));
+             
+             if (!isSelected) {
+                 card.classList.add("selected");
+             }
+             applyFilters();
+        });
+    });
+
     const USD_TO_UZS = 12135;
 
     function applyFilters() {
@@ -100,6 +114,9 @@ document.addEventListener('DOMContentLoaded', () => {
             
         const selectedColors = Array.from(document.querySelectorAll(".color-options .color-item.selected"))
             .map(item => item.textContent.trim().toLowerCase());
+
+        const selectedCategories = Array.from(document.querySelectorAll(".category-card.selected"))
+            .map(card => card.dataset.category ? card.dataset.category.toLowerCase() : "");
 
         productCards.forEach(card => {
             const title = card.querySelector("h4").textContent.toLowerCase();
@@ -133,7 +150,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 matchesColor = selectedColors.includes(cardColor);
             }
 
-            if (matchesSearch && matchesPrice && matchesBrand && matchesOrigin && matchesColor) {
+            let matchesCategory = true;
+            if (selectedCategories.length > 0) {
+                const cardCategory = card.dataset.category ? card.dataset.category.toLowerCase() : "";
+                matchesCategory = selectedCategories.includes(cardCategory);
+            }
+
+            if (matchesSearch && matchesPrice && matchesBrand && matchesOrigin && matchesColor && matchesCategory) {
                 card.style.display = "";
             } else {
                 card.style.display = "none";

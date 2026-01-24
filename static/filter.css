@@ -82,6 +82,14 @@ body {
     background-color: #437070;
 }
 
+.category-card.selected {
+    background-color: #2F4F4F;
+    /* Dark Slate Gray / Deep Teal */
+    box-shadow: inset 0 0 0 2px #F9D370;
+    /* Gold border effect inside */
+    transform: translateY(-2px);
+}
+
 .cat-icon {
     width: 32px;
     height: 32px;
@@ -252,14 +260,11 @@ body {
     font-weight: 600;
 }
 
-.brand-list .brand-item:hover {
+.brand-item:hover {
     border-color: #ddd;
 }
 
-/* .brand-item i {
-    /* checkbox handled by accent color on input */
-/* } */
-*/ .origin-tags {
+.origin-tags {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
