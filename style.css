@@ -37,6 +37,14 @@ body {
   cursor: pointer
 }
 
+.shop {
+  cursor: pointer;
+}
+
+.shop:hover {
+  color: #F9D370;
+}
+
 .navbar {
   background: #F5F8FC;
   padding: 15px 40px;
@@ -557,14 +565,15 @@ body {
   font-weight: 600
 }
 
-.heart {
+.heart-icon {
   position: absolute;
   top: 15px;
   left: 15px;
   font-size: 22px;
   cursor: pointer;
   color: #ccc;
-  /* Default gray/outline, filled/red handled directly in html or active class usually, but image shows outline gray */
+  z-index: 5;
+  /* Ensure it is clickable above images */
 }
 
 .product-card img {

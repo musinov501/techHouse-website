@@ -28,7 +28,8 @@
         </div>
         <div><img width="12" src="https://img.icons8.com/ios-filled/50/FFFFFF/marker.png" alt="marker" />Tashkent</div>
         <div>
-            <span><i class="fa-solid fa-store"></i> Shops</span>
+            <a href="locations.html" class="shop" style="text-decoration: none; color: inherit;"><i
+                    class="fa-solid fa-store"></i> Shops</a>
             <select class="lang-select">
                 <option>EN</option>
                 <option>RU</option>
@@ -70,6 +71,22 @@
                     <path d="M20 20a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"></path>
                     <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
                 </svg>
+                <span id="cart-badge" style="
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        background: #ff5a5a;
+        color: white;
+        font-size: 10px;
+        font-weight: bold;
+        min-width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 2px;
+    ">0</span>
             </a>
             <a href="profile.html" class="icon-box" style="text-decoration: none;">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -231,6 +248,56 @@
                         <i class="fa-solid fa-cart-shopping"></i> Add to Cart
                     </button>
                 </div>
+                <div class="product-card minimal" data-name="LG Front Load Washer" data-category="cleaning">
+                    <span class="discount-badge">-15%</span>
+                    <span class="heart-icon">♡</span>
+                    <a href="templates/product.html" style="text-decoration: none; color: inherit;">
+                        <img src="images/washing.png" alt="Washer"
+                            onerror="this.src='https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=600&q=80'">
+                        <p class="category">LAUNDRY</p>
+                        <h4>LG Front Load Washer 8.5kg</h4>
+                    </a>
+                    <div class="feature-tags">
+                        <span>INSTALMENT</span><span>FREE WARRANTY</span>
+                    </div>
+                    <div class="rating"><span>★★★★★</span> 4.9</div>
+                    <div class="price-row">
+                        <span class="current-price">$749</span>
+                        <span class="old-price">$880</span>
+                    </div>
+                    <button class="add-to-cart-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        </svg>
+                        Add to Cart
+                    </button>
+                </div>
+                <div class="product-card minimal">
+                    <span class="heart-icon">♡</span>
+                    <span class="discount-badge"
+                        style="background:#ff5a5a; color:white; padding:4px 8px; border-radius:12px; font-size:12px;">-20%</span>
+                    <a href="product.html" style="text-decoration: none; color: inherit;">
+                        <img src="../images/fridge.png"
+                            onerror="this.src='https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=600&q=80'"
+                            alt="Fridge">
+                        <p class="category">CLEANING</p>
+                        <h4>Vacuum Cleaner</h4>
+                    </a>
+                    <div class="feature-tags">
+                        <span>25 cu ft</span><span>Frost free</span><span>Energy Star</span>
+                    </div>
+                    <div class="rating"><span>★★★★★</span> 5.0</div>
+                    <div class="price-row">
+                        <span class="current-price">$899</span>
+                        <span class="old-price">$1050</span>
+                    </div>
+                    <button class="add-to-cart-btn">
+                        <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                    </button>
+                </div>
             </div>
         </div>
 
@@ -327,7 +394,10 @@
         <div class="footer-bottom">TechHouse © - All rights reserved</div>
     </footer>
 
+    <!-- Core Scripts -->
+    
     <script src="../assets/js/cart.js"></script>
+    <script src="../assets/js/wishlist.js"></script>
 </body>
 
 </html>

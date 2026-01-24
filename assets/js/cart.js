@@ -1,206 +1,312 @@
+// BULLETPROOF CART SYSTEM - Multiple storage fallbacks
 document.addEventListener('DOMContentLoaded', () => {
+    console.log("🚀 CART.JS LOADED - Bulletproof version");
     
-    // --- ELEMENTS ---
-    const cartContainer = document.querySelector(".cart-items-section");
-    const subtotalEl = document.querySelector(".summary-row:first-child .summary-value"); // Assumes first row is subtotal
-    const totalEl = document.querySelector(".total-amount");
-    const checkoutBtn = document.querySelector(".checkout-btn");
-    
-    // Header Badge 
-    const cartBadge = document.getElementById("cart-badge");
+    const CART_KEY = 'techhouse_cart';
+    const BACKUP_KEY = 'techhouse_cart_backup';
+    const USD_TO_UZS = 12135;
 
-    // --- STATE ---
-    let cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
-    let likedItems = JSON.parse(localStorage.getItem('likedProducts')) || [];
+    const cartContainer = document.querySelector('.cart-items-section');
+    const subtotalEl = document.querySelector('.summary-row:first-child .summary-value');
+    const discountEl = document.querySelector('.summary-value.discount-text');
+    const totalEl = document.querySelector('.total-amount');
+    const summaryNoteEl = document.querySelector('.summary-note');
+    const checkoutBtn = document.querySelector('.checkout-btn');
 
-    // --- INITIALIZATION ---
-    renderCart();
-    updateSummary();
+    let cartItems = [];
 
-    // --- RENDER ---
+    // ============ BULLETPROOF STORAGE ============
+    function saveCart() {
+        const data = JSON.stringify(cartItems);
+        // Save to BOTH localStorage AND sessionStorage
+        try {
+            localStorage.setItem(CART_KEY, data);
+            localStorage.setItem(BACKUP_KEY, data);
+            localStorage.setItem('cartItems', data); // Legacy support
+            sessionStorage.setItem(CART_KEY, data); // Session backup
+            sessionStorage.setItem('cartItems', data);
+            console.log("💾 Saved to storage:", cartItems.length, "items");
+        } catch (e) {
+            console.error("Save error:", e);
+        }
+    }
+
+    function loadCart() {
+        // Try multiple sources in order of preference
+        let data = localStorage.getItem(CART_KEY) ||
+                   localStorage.getItem(BACKUP_KEY) ||
+                   localStorage.getItem('cartItems') ||
+                   sessionStorage.getItem(CART_KEY) ||
+                   sessionStorage.getItem('cartItems');
+        
+        console.log("📦 Loading cart, raw data:", data);
+        console.log("🔍 localStorage.techhouse_cart:", localStorage.getItem(CART_KEY));
+        console.log("🔍 sessionStorage.techhouse_cart:", sessionStorage.getItem(CART_KEY));
+        
+        if (data && data !== '[]' && data !== 'null') {
+            try {
+                cartItems = JSON.parse(data);
+                console.log("✅ Loaded:", cartItems.length, "items from storage");
+                // Re-save to ensure it's in all locations
+                saveCart();
+            } catch (e) {
+                console.error("Parse error:", e);
+                cartItems = [];
+            }
+        } else {
+            cartItems = [];
+            console.log("⚠️ Cart is empty in all storage locations");
+        }
+        
+        updateBadge();
+        return cartItems;
+    }
+
+    // ============ INITIALIZATION ============
+    loadCart();
+
+    if (cartContainer) {
+        console.log("📄 Cart page detected");
+        renderCart();
+        updateSummary();
+        setupCartListeners();
+    }
+
+    // Listen for updates from other tabs
+    window.addEventListener('storage', (e) => {
+        if (e.key === CART_KEY || e.key === 'cartItems') {
+            console.log("🔄 Storage updated from another tab");
+            loadCart();
+            if (cartContainer) {
+                renderCart();
+                updateSummary();
+            }
+        }
+    });
+
+    // ============ CART PAGE RENDERING ============
     function renderCart() {
         if (!cartContainer) return;
-        cartContainer.innerHTML = ""; // Clear existing
 
+        cartContainer.innerHTML = '';
+        
         if (cartItems.length === 0) {
-            cartContainer.innerHTML = "<p style='text-align:center; padding: 20px; color:#555;'>Your cart is empty.</p>";
+            cartContainer.innerHTML = `
+                <div style="text-align:center; padding:60px 20px; background:#fff; border-radius:24px;">
+                    <i class="fa-solid fa-cart-shopping" style="font-size:64px; color:#ddd; margin-bottom:20px;"></i>
+                    <h3 style="color:#333; font-family:serif; margin-bottom:10px;">Your cart is empty</h3>
+                    <p style="color:#666; margin-bottom:30px;">Browse our catalog to find appliances you love.</p>
+                    <a href="filter.html" style="display:inline-flex; background:#4C8787; color:white; padding:15px 30px; border-radius:12px; text-decoration:none; font-weight:600;">Start Shopping</a>
+                </div>
+            `;
+            if (checkoutBtn) checkoutBtn.disabled = true;
             return;
         }
 
-        cartItems.forEach((item, index) => {
-            const card = document.createElement("div");
-            card.classList.add("cart-item-card");
-            
-            // Build Features HTML
-            let featuresHtml = "";
-            if(item.features && item.features.length) {
-                item.features.forEach(feat => {
-                    // Quick crude logic to colorize
-                    let className = "badge-pill";
-                    if (feat.toLowerCase().includes("inverter")) className += " teal";
-                    featuresHtml += `<span class="${className}">${feat}</span>`;
-                });
-            }
-
-            card.innerHTML = `
-                <div class="cart-item-main">
-                    <div class="cart-item-image">
-                        <img src="${item.image}" alt="${item.name}" style="width:100%; height:100%; object-fit:contain;">
-                    </div>
-                    <div class="cart-item-details">
-                        <h3 class="item-name">${item.name}</h3>
-                        <div class="item-stock">
-                            In stock: ${getBranchStockHtml(item.name)}
-                        </div>
-                        <div class="cart-item-badges">
-                            ${featuresHtml}
-                        </div>
-                    </div>
-
-                    <div class="cart-item-right">
-                        <div class="cart-controls-top">
-                            <div class="quantity-control">
-                                <button class="qty-btn" data-action="decrease" data-index="${index}">-</button>
-                                <span>${item.quantity}</span>
-                                <button class="qty-btn" data-action="increase" data-index="${index}">+</button>
-                            </div>
-                            <div class="item-actions">
-                                <button class="action-btn like-btn" data-index="${index}"><i class="fa-regular fa-heart"></i></button>
-                                <button class="action-btn delete-btn" data-index="${index}"><i class="fa-regular fa-trash-can"></i></button>
-                            </div>
-                        </div>
-                        <div class="price-block">
-                            <div class="current-price">${formatPrice(item.price * item.quantity)} sum</div>
-                            <div class="old-price" style="display:${item.oldPriceText ? 'block' : 'none'}">${item.oldPriceText || ''}</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="cart-item-footer">
-                    <button class="continue-btn" onclick="window.location.href='../index.html'"><i class="fa-solid fa-bag-shopping"></i> Continue shopping</button>
-                    <button class="update-btn" onclick="location.reload()"><i class="fa-solid fa-rotate"></i> Update Cart</button>
-                </div>
-            `;
+        cartItems.forEach((item, idx) => {
+            const card = createCartCard(item, idx);
             cartContainer.appendChild(card);
         });
-
-        attachEventListeners();
+        
+        if (checkoutBtn) checkoutBtn.disabled = false;
     }
 
-    // --- EVENT LISTENERS ---
-    function attachEventListeners() {
-        // Quantity Buttons
-        const qtyBtns = document.querySelectorAll(".qty-btn");
-        qtyBtns.forEach(btn => {
-            btn.addEventListener("click", () => {
-                const index = btn.dataset.index;
-                const action = btn.dataset.action;
-                
-                if (action === "increase") {
-                    cartItems[index].quantity++;
-                } else if (action === "decrease") {
-                    if (cartItems[index].quantity > 1) {
-                        cartItems[index].quantity--;
-                    }
+    function createCartCard(item, idx) {
+        const div = document.createElement('div');
+        div.className = 'cart-item-card';
+        
+        const name = item.name || 'Product';
+        const qty = parseInt(item.quantity) || 1;
+        const price = parseFloat(item.price) || 0;
+        const total = price * qty;
+        
+        let img = item.image || 'images/fridge.png';
+        if (img.startsWith('file://')) {
+            img = '../images/' + img.split('/').pop();
+        } else if (img.startsWith('images/')) {
+            img = '../' + img;
+        }
+        
+        const features = (item.features || []).map(f => {
+            const lower = f.toLowerCase();
+            let icon = '';
+            let cls = 'teal-light';
+            if (lower.includes('inverter')) { icon = '<i class="fa-solid fa-rotate"></i> '; cls = 'teal-dark'; }
+            else if (lower.includes('frost')) icon = '<i class="fa-regular fa-snowflake"></i> ';
+            else if (lower.includes('energy')) icon = '<i class="fa-solid fa-bolt"></i> ';
+            return `<span class="badge-pill ${cls}">${icon}${f}</span>`;
+        }).join('');
+
+        div.innerHTML = `
+            <div class="cart-item-top">
+                <div class="cart-item-image-box">
+                    <img src="${img}" onerror="this.src='../images/fridge.png'" alt="${name}">
+                </div>
+                <div class="cart-item-info">
+                    <div class="info-header-row">
+                        <h3 class="item-name">${name}</h3>
+                        <div class="cart-qty-wrapper">
+                            <button class="qty-btn" data-action="dec" data-idx="${idx}">-</button>
+                            <span>${qty}</span>
+                            <button class="qty-btn" data-action="inc" data-idx="${idx}">+</button>
+                        </div>
+                    </div>
+                    <div class="item-stock-text">In stock</div>
+                    <div class="cart-item-badges">${features}</div>
+                </div>
+                <div class="cart-item-right-col">
+                    <div class="action-icons">
+                        <button class="icon-btn" data-action="delete" data-idx="${idx}"><i class="fa-solid fa-trash-can"></i></button>
+                    </div>
+                    <div class="price-display">
+                        <div class="current-price">${formatNum(total)} sum</div>
+                    </div>
+                </div>
+            </div>
+            <hr class="cart-divider">
+            <div class="cart-item-bottom">
+                <button class="btn-outline-simple" onclick="window.location.href='filter.html'">
+                    <i class="fa-solid fa-bag-shopping"></i> Continue shopping
+                </button>
+                <button class="btn-teal-filled" onclick="location.reload()">
+                    <i class="fa-solid fa-rotate"></i> Update Cart
+                </button>
+            </div>
+        `;
+        
+        return div;
+    }
+
+    function setupCartListeners() {
+        cartContainer.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-action]');
+            if (!btn) return;
+            
+            const action = btn.dataset.action;
+            const idx = parseInt(btn.dataset.idx);
+            
+            if (action === 'inc') {
+                cartItems[idx].quantity++;
+            } else if (action === 'dec') {
+                if (cartItems[idx].quantity > 1) cartItems[idx].quantity--;
+            } else if (action === 'delete') {
+                if (confirm('Remove this item?')) {
+                    cartItems.splice(idx, 1);
                 }
-                saveAndRender();
-            });
-        });
-
-        // Delete Buttons
-        const deleteBtns = document.querySelectorAll(".delete-btn");
-        deleteBtns.forEach(btn => {
-            btn.addEventListener("click", () => {
-                const index = btn.dataset.index;
-                cartItems.splice(index, 1);
-                saveAndRender();
-            });
-        });
-
-        // Like Buttons
-        const likeBtns = document.querySelectorAll(".like-btn");
-        likeBtns.forEach(btn => {
-            const index = btn.dataset.index;
-            const item = cartItems[index];
-
-            // Check if already liked logic
-            if (likedItems.includes(item.name)) {
-                btn.innerHTML = '<i class="fa-solid fa-heart" style="color:#ff5a5a;"></i>';
             }
-
-            btn.addEventListener("click", () => {
-                if (!likedItems.includes(item.name)) {
-                    likedItems.push(item.name);
-                    localStorage.setItem('likedProducts', JSON.stringify(likedItems));
-                    btn.innerHTML = '<i class="fa-solid fa-heart" style="color:#ff5a5a;"></i>';
-                    alert("Added to Liked Items!");
-                } else {
-                    alert("Already in Liked Items!");
-                }
-            });
+            
+            saveCart();
+            renderCart();
+            updateSummary();
         });
-    }
-
-    // --- HELPER FUNCTIONS ---
-    function saveAndRender() {
-        localStorage.setItem('cartItems', JSON.stringify(cartItems));
-        
-        // Update global count
-        const totalCount = cartItems.reduce((acc, item) => acc + item.quantity, 0);
-        localStorage.setItem('cartCount', totalCount);
-        
-        renderCart();
-        updateSummary();
     }
 
     function updateSummary() {
-        // Calculate Subtotal
-        const subtotal = cartItems.reduce((acc, item) => acc + (item.price * item.quantity), 0);
-        
-        // Discount (Fixed deduction based on hardcoded HTML for now, or percent)
-        // HTML says: Including Bronze 5%: 125,000 sum. Let's apply 5% logic.
-        const discountRate = 0.05; // Bronze
-        const discount = subtotal * discountRate;
+        const subtotal = cartItems.reduce((sum, i) => sum + (i.price * i.quantity), 0);
+        const discount = Math.round(subtotal * 0.05);
         const total = subtotal - discount;
 
-        if (subtotalEl) subtotalEl.textContent = formatPrice(subtotal) + " sum";
-        
-        // Update Discount Text in DOM if exists (Hardcoded in HTML, but we should update it dynamically)
-        const discountEl = document.querySelector(".summary-value.discount-text");
-        if (discountEl) discountEl.textContent = "-" + formatPrice(discount) + " sum";
-
-        if (totalEl) totalEl.textContent = formatPrice(total) + " sum";
-        
-        // Also update the note text if needed
-        const noteEl = document.querySelector(".summary-note");
-        if (noteEl) noteEl.textContent = `Including Bronze 5%: ${formatPrice(discount)} sum`;
+        if (subtotalEl) subtotalEl.textContent = formatNum(subtotal) + ' sum';
+        if (discountEl) discountEl.textContent = '-' + formatNum(discount) + ' sum';
+        if (totalEl) totalEl.textContent = formatNum(total) + ' sum';
+        if (summaryNoteEl) summaryNoteEl.textContent = `Including Bronze 5%: ${formatNum(discount)} sum`;
     }
 
-    function getBranchStockHtml(itemName) {
-        // Mock data
-        const branches = ["Tashkent branch", "Chilanzar branch", "Sergeli branch", "Yunusabad branch", "Mirzo Ulugbek branch"];
-        const numBranches = Math.floor(Math.random() * 2) + 1; // 1 to 2 branches for cleaner display
+    // ============ ADD TO CART (GLOBAL) ============
+    document.addEventListener('click', (e) => {
+        const btn = e.target.closest('.add-to-cart-btn');
+        if (!btn) return;
+        
+        e.preventDefault();
+        e.stopPropagation();
+        
+        const card = btn.closest('.product-card');
+        if (!card) return;
+        
+        const product = extractProduct(card);
+        addToCart(product, btn);
+    });
 
-        let chosenBranches = [];
-        for(let i=0; i<numBranches; i++) {
-            const branch = branches[Math.floor(Math.random() * branches.length)];
-            const count = Math.floor(Math.random() * 5) + 1;
-            // Prevent duplicate branch names
-            if (!chosenBranches.some(b => b.name === branch)) {
-                chosenBranches.push({name: branch, count: count});
+    function addToCart(product, btn) {
+        loadCart(); // Always reload first
+        
+        const existing = cartItems.find(i => i.name === product.name);
+        if (existing) {
+            existing.quantity++;
+        } else {
+            product.quantity = 1;
+            cartItems.push(product);
+        }
+        
+        saveCart();
+        
+        if (btn) {
+            const orig = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-check"></i> Added';
+            btn.style.background = '#3d6b6b';
+            setTimeout(() => {
+                btn.innerHTML = orig;
+                btn.style.background = '';
+            }, 1500);
+        }
+    }
+
+    function extractProduct(card) {
+        const nameEl = card.querySelector('h4');
+        const name = nameEl ? nameEl.textContent.trim() : 'Product';
+        
+        let img = '';
+        const imgEl = card.querySelector('img');
+        if (imgEl) {
+            img = imgEl.src;
+            if (img.startsWith('file://')) {
+                img = 'images/' + img.split('/').pop();
+            } else if (img.includes('images/')) {
+                img = 'images/' + img.split('images/').pop();
             }
         }
         
-        if (chosenBranches.length > 0) {
-            // Format: In Tashkent branch(3)
-            const details = chosenBranches.map(b => `In ${b.name}(${b.count})`).join(", ");
-            return `<span style="color: #4C8787; font-weight: 500;">${details}</span>`;
-        } else {
-            return `<span style="color: #888;">Online Only</span>`;
+        const catEl = card.querySelector('.category');
+        const category = catEl ? catEl.textContent.trim() : '';
+        
+        let price = 0;
+        const priceEl = card.querySelector('.current-price');
+        if (priceEl) {
+            const text = priceEl.textContent.trim();
+            const num = parseFloat(text.replace(/[^0-9.]/g, ''));
+            price = text.includes('$') ? Math.round(num * USD_TO_UZS) : num;
         }
+        
+        const features = [];
+        card.querySelectorAll('.feature-tags span').forEach(s => {
+            const t = s.textContent.trim();
+            if (t) features.push(t);
+        });
+        
+        return {
+            id: Date.now() + Math.random(),
+            name,
+            image: img,
+            category,
+            price,
+            features
+        };
     }
 
-    function formatPrice(num) {
-        return num.toLocaleString('en-US');
+    function updateBadge() {
+        const count = cartItems.reduce((sum, i) => sum + (i.quantity || 1), 0);
+        const badges = document.querySelectorAll('#cart-badge');
+        badges.forEach(badge => {
+            badge.textContent = count;
+            badge.style.display = count > 0 ? 'flex' : 'none';
+        });
     }
 
+    function formatNum(n) {
+        return Math.round(n).toLocaleString('en-US');
+    }
+
+    // Expose globally
+    window.addToCartGlobal = addToCart;
+    window.extractProductGlobal = extractProduct;
 });

@@ -8,11 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const addToCartBtns = document.querySelectorAll(".add-to-cart-btn");
   const cartBadge = document.getElementById("cart-badge");
 
-  // State
-  let cartCount = parseInt(localStorage.getItem('cartCount')) || 0;
-  
-  // Initial Setup
-  updateCartBadge();
+  // Initial Setup handled by cart.js
 
   // Search Functionality
   if (searchInput) {
@@ -73,79 +69,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   // Add to Cart Functionality (Using Shared Utils)
-  addToCartBtns.forEach(btn => {
-    btn.addEventListener("click", (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      
-      const card = btn.closest(".product-card");
-      // Use helper from cart-utils.js
-      const product = extractCardData(card);
-      globalAddToCart(product, btn);
-    });
-  });
+  // Add to Cart Functionality
 
-  function updateCartBadge() {
-    if (cartBadge) {
-      cartBadge.textContent = cartCount;
-      if (cartCount > 0) {
-        cartBadge.style.display = "flex";
-      } else {
-        cartBadge.style.display = "none";
-      }
-    }
-  }
-  // Simplest Liked Products Logic
-  const hearts = document.querySelectorAll(".heart-icon");
-  const likedBadge = document.getElementById("liked-badge");
-
-  // Load saved likes (restore the red color)
-  const savedLikes = JSON.parse(localStorage.getItem('likedProducts')) || [];
-  hearts.forEach(heart => {
-    const productName = heart.parentElement.dataset.name || heart.closest('.product-card').dataset.name;
-    if (savedLikes.includes(productName)) {
-      heart.classList.add("liked");
-    }
-  });
-  updateLikedCounter();
-
-  // Handle Clicks
-  hearts.forEach(heart => {
-    heart.addEventListener("click", (e) => {
-      e.preventDefault(); // Stop link navigation if any
-      e.stopPropagation();
-      
-      // 1. Change the visual state (Toggle the class)
-      heart.classList.toggle("liked");
-      document.querySelectorAll(".heart-icon").forEach((heart) => {
-heart.textContent = heart.classList.contains("liked") ? "♥" : "♡";
-});
-
-      
-      // 2. Update the variable (persistence)
-      const productName = heart.parentElement.dataset.name || heart.closest('.product-card').dataset.name;
-      
-      if (heart.classList.contains("liked")) {
-        // Add to saved variable
-        if (!savedLikes.includes(productName)) savedLikes.push(productName);
-      } else {
-        // Remove from saved variable
-        const index = savedLikes.indexOf(productName);
-        if (index > -1) savedLikes.splice(index, 1);
-      }
-      
-      localStorage.setItem('likedProducts', JSON.stringify(savedLikes));
-      
-      // 3. Update the badge
-      updateLikedCounter();
-    });
-  });
-
-  function updateLikedCounter() {
-    const count = document.querySelectorAll(".heart-icon.liked").length;
-    likedBadge.textContent = count;
-    likedBadge.style.display = count > 0 ? "flex" : "none";
-  }
 
   // Brands Slider Functionality
   const brandSlider = document.querySelector('.brands-slider');
