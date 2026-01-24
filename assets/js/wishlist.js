@@ -1,28 +1,23 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Migration: Check for old 'likedProducts' and move to 'wishlist' if needed
     migrateLegacyWishlist();
 
     updateWishlistUI();
 
-    // Event delegation for heart icons
     document.body.addEventListener('click', (e) => {
-        // Check for heart icon click
         const heartBtn = e.target.closest('.heart-icon') || e.target.closest('.btn-heart');
         if (heartBtn) {
             e.preventDefault();
-            e.stopPropagation(); // Prevent navigation if inside <a>
+            e.stopPropagation(); 
             toggleWishlist(heartBtn);
         }
     });
 
-    // Initial Render for Liked Page
     if (window.location.pathname.includes('liked.html') || window.location.href.includes('liked.html')) {
         renderLikedPage();
     } else {
         updateWishlistUI();
     }
 
-    // Event delegation for Add to Cart on Liked Page (since elements are dynamic)
     const likedGrid = document.querySelector('.liked-products-grid');
     if (likedGrid) {
         likedGrid.addEventListener('click', (e) => {
@@ -62,11 +57,6 @@ function migrateLegacyWishlist() {
     if (legacy) {
         try {
             const legacyItems = JSON.parse(legacy);
-            // This was just an array of names strings in the old version
-            // We can't fully reconstruct objects from names alone easily without the DOM,
-            // but we can at least ensure we don't break. 
-            // For now, we'll just leave them be or you could clear them to avoid confusion.
-            // console.log("Legacy items found:", legacyItems);
         } catch (e) {}
     }
 }
@@ -79,16 +69,13 @@ function toggleWishlist(element) {
     }
 
     let wishlist = getWishlist();
-    // Use name as unique identifier
     const existingIndex = wishlist.findIndex(p => p.name === product.name);
 
     if (existingIndex > -1) {
-        // Remove from wishlist
         wishlist.splice(existingIndex, 1);
         removeLikedState(element);
         removeLikedState(element);
     } else {
-        // Add to wishlist
         wishlist.push(product);
         addLikedState(element);
         addLikedState(element);
@@ -96,26 +83,20 @@ function toggleWishlist(element) {
 
     saveWishlist(wishlist);
     
-    // If on liked items page, re-render immediately
     if (window.location.pathname.includes('liked.html') || window.location.href.includes('liked.html')) {
         renderLikedPage();
     } else {
-        // Sync other buttons for same product on the page (e.g. in sliders)
         syncHeartButtons(product.name, existingIndex === -1);
     }
 }
 
 function extractProductData(element) {
-    // Case 1: Product Card
     const card = element.closest('.product-card');
     if (card) {
         const titleEl = card.querySelector('h4');
         const title = card.dataset.name || (titleEl ? titleEl.textContent.trim() : "Unknown Product");
         const category = card.dataset.category || card.querySelector('.category')?.textContent.trim() || 'Electronics';
         let img = card.querySelector('img') ? card.querySelector('img').src : '';
-        
-        // Ensure we store a cleaned path if possible, but absolute property is usually safest for re-use
-        // unless we want to fix it relative to where we are. 
         
         const price = card.querySelector('.current-price')?.textContent.trim() || '';
         const oldPrice = card.querySelector('.old-price')?.textContent.trim() || '';
@@ -135,7 +116,6 @@ function extractProductData(element) {
         };
     }
 
-    // Case 2: Product Detail Page (Main Section)
     const infoPanel = element.closest('.product-info-panel');
     if (infoPanel) {
         const title = infoPanel.querySelector('.product-title').textContent.trim();
@@ -160,11 +140,10 @@ function extractProductData(element) {
 
 function addLikedState(element) {
     element.classList.add('liked');
-    // Force specific styling that overrides CSS just in case
     if (element.classList.contains('heart-icon')) {
-        element.textContent = '♥'; // Use text content safe char
+        element.textContent = '♥'; 
         element.style.color = '#ff5a5a';
-        element.style.fontWeight = 'bold'; // ensure visibility
+        element.style.fontWeight = 'bold'; 
     } else if (element.classList.contains('btn-heart')) {
         element.innerHTML = '<i class="fa-solid fa-heart" style="color: #ff5a5a;"></i>';
     }
@@ -207,7 +186,6 @@ function updateWishlistUI() {
         }
     });
 
-    // Special handler for Liked Page
     if (window.location.pathname.includes('liked.html') || window.location.href.includes('liked.html')) {
         renderLikedPage();
     }
@@ -216,17 +194,14 @@ function updateWishlistUI() {
 function updateWishlistCount() {
     const count = getWishlist().length;
     
-    // Header Badge
     const badge = document.getElementById('liked-badge');
     if (badge) {
         badge.textContent = count;
         badge.style.display = count > 0 ? 'flex' : 'none';
-        // Ensure flex properties
         badge.style.justifyContent = 'center';
         badge.style.alignItems = 'center';
     }
 
-    // Title Count (on liked page)
     const titleCount = document.querySelector('.liked-count');
     if (titleCount) {
         titleCount.textContent = count;
@@ -247,22 +222,16 @@ function renderLikedPage() {
         grid.style.display = 'none';
     } else {
         if (emptyState) emptyState.style.display = 'none';
-        grid.style.display = 'grid'; // Ensure grid layout
+        grid.style.display = 'grid'; 
 
         wishlist.forEach(item => {
             const card = document.createElement('div');
             card.className = 'product-card minimal';
-            // Important: attach data attributes so functionality continues to work inside liked page
             card.dataset.name = item.name;
             card.dataset.category = item.category;
             
-            // Fix Image Path for Templates Folder
-            // If we are in /templates/, and image is /images/, we might need to adjust
-            // However, item.image from .src property is absolute, so it should be fine.
-            // Just in case it was saved as relative:
             let displayImage = item.image;
             if (displayImage && !displayImage.startsWith('http') && !displayImage.startsWith('file')) {
-                 // It's relative. If we are in templates and it starts with images/, add ../
                  if (displayImage.startsWith('images/')) {
                      displayImage = '../' + displayImage;
                  }
